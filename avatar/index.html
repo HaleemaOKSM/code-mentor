@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16282b">
+  <title>AI Programming Mentor</title>
+</head>
+<body>
+<main id="app">
+  <div id="viewport" aria-label="Interactive 3D programming classroom"></div>
+<nav class="mentor-picker" aria-label="Choose mentor">
+    <button id="mentor-original" type="button"
+            aria-pressed="true">
+        Female
+    </button>
+
+    <button id="mentor-male" type="button"
+            aria-pressed="false">
+        Male
+    </button>
+</nav>
+  <div id="loading" role="status">Loading classroom…</div>
+  <nav class="camera-picker" aria-label="Camera controls">
+    <button id="face" type="button" aria-pressed="false" title="Focus on the mentor">Close-up</button>
+    <button id="reset-camera" type="button" title="Return to the default classroom view">Reset camera</button>
+  </nav>
+  <!-- Internal avatar status and full-view control. -->
+  <div hidden>
+    <span id="avatar-dot"></span><span id="avatar-state"></span>
+    <button id="full" type="button">Full view</button>
+  </div>
+  <section class="chat" aria-label="Chat with your programming mentor">
+    <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <form id="composer">
+      <textarea id="question" rows="2" placeholder="Ask your mentor anything…" aria-label="Your programming question" required></textarea>
+      <button id="send" type="submit" title="Send message" aria-label="Send message">↑</button>
+    </form>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

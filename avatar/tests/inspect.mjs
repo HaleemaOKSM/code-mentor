@@ -1,0 +1,32 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+// Node has no GPU or image decoder in this test. Stub image bitmap creation
+// only to test the actual GLTFLoader scene, skeleton and animation data.
+globalThis.self=globalThis;
+globalThis.createImageBitmap=async()=>({width:1,height:1,close(){}});
+const bytes=await fs.readFile(new URL('../public/mentor.glb',import.meta.url));
+const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const body=gltf.animations.filter(a=>a.name.startsWith('Mentor_'));
+const face=gltf.animations.filter(a=>a.name.startsWith('Face_'));
+assert.equal(body.length,8);
+assert.equal(face.length,7);
+let mesh;
+gltf.scene.traverse(o=>{if(o.morphTargetDictionary?.viseme_aa!==undefined)mesh=o;});
+assert.ok(mesh?.isSkinnedMesh);
+assert.equal(Object.keys(mesh.morphTargetDictionary).length,67);
+const mixer=new THREE.AnimationMixer(gltf.scene);
+const clip=name=>gltf.animations.find(a=>a.name===name);
+const bodyAction=mixer.clipAction(clip('Mentor_Explaining')).play();
+const faceAction=mixer.clipAction(clip('Face_Smile')).play();
+const idx=mesh.morphTargetDictionary.mouthSmileLeft;
+mixer.update(.73);assert.ok(mesh.morphTargetInfluences[idx]>.3,'Smile changes during body animation');
+assert.ok(bodyAction.isRunning()&&faceAction.isRunning());
+assert.ok(bodyAction.time>0&&faceAction.time>0);
+mixer.stopAllAction();
+mixer.clipAction(clip('Face_TalkingDemo')).play();mixer.update(.35);
+assert.ok(mesh.morphTargetInfluences[mesh.morphTargetDictionary.viseme_aa]>.2,'Viseme moves');
+const box=new THREE.Box3().setFromObject(gltf.scene,true);
+console.log('Loaded exact GLB using Three.js:',{body:body.length,face:face.length,morphTargets:67,height:box.getSize(new THREE.Vector3()).y});
+console.log('PASS: simultaneous body/face playback, speech morph animation. No rendering/image-decoding test.');

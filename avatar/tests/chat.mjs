@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {models,answer,speechChunks,speechText} from '../src/api.js';
+let call;
+globalThis.fetch=async (url,options)=>{call={url,options};return {ok:true,json:async()=>url.endsWith('tags')?{models:[{name:'llama3.2:1b'}]}:{message:{content:'A function returns a value.'}}};};
+assert.deepEqual(await models(),['llama3.2:1b']);
+assert.equal(await answer('llama3.2:1b',[{role:'user',content:'What is a function?'}]),'A function returns a value.');
+assert.equal(call.url,'/ollama/api/chat');const body=JSON.parse(call.options.body);
+assert.equal(body.model,'llama3.2:1b');assert.equal(body.messages[0].role,'system');assert.equal(body.messages[1].role,'user');assert.equal(body.stream,false);
+assert.equal(speechText('**Example**\n```python\nprint(1)\n```'),'Example\n The code example is displayed in the chat.');
+assert.ok(speechChunks('explain '.repeat(100)).every(x=>x.length<=200));
+console.log('Chat request and speech text tests passed.');
