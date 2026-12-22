@@ -1,0 +1,1005 @@
+{
+  "model": "llama3.2:3b",
+  "summary": {
+    "no_rag": {
+      "line_f1": [
+        0.638888888888889,
+        0.38888888888888884,
+        0.8611111111111108
+      ],
+      "concept": [
+        0.861111111111111,
+        0.7499999999999999,
+        0.9722222222222222
+      ],
+      "grounded": [
+        0.20212334194623396,
+        0.15829149368905598,
+        0.24836986895884808
+      ],
+      "format_ok": [
+        0.8333333333333334,
+        0.5833333333333334,
+        1.0
+      ],
+      "speech_ok": [
+        0.4166666666666667,
+        0.16666666666666666,
+        0.6666666666666666
+      ],
+      "lines_valid": [
+        0.9166666666666666,
+        0.75,
+        1.0
+      ]
+    },
+    "rag": {
+      "line_f1": [
+        0.5277777777777778,
+        0.27777777777777773,
+        0.7777777777777777
+      ],
+      "concept": [
+        0.875,
+        0.75,
+        1.0
+      ],
+      "grounded": [
+        0.4665177934550832,
+        0.3985173433567239,
+        0.5252124606133226
+      ],
+      "format_ok": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "speech_ok": [
+        0.75,
+        0.5,
+        1.0
+      ],
+      "lines_valid": [
+        0.5833333333333334,
+        0.3333333333333333,
+        0.8333333333333334
+      ]
+    }
+  },
+  "extras": {
+    "no_rag": {
+      "latency_s_mean": 24.272499999999997,
+      "llm_errors": 0,
+      "cited_at_least_one_source": null
+    },
+    "rag": {
+      "latency_s_mean": 30.93025,
+      "llm_errors": 0,
+      "cited_at_least_one_source": 0.6666666666666666
+    }
+  },
+  "paired_rag_minus_norag": {
+    "line_f1": [
+      -0.11111111111111109,
+      -0.4444444444444444,
+      0.2777777777777778
+    ],
+    "concept": [
+      0.013888888888888895,
+      -0.18055555555555555,
+      0.19479166666666484
+    ],
+    "grounded": [
+      0.26439445150884927,
+      0.19478501567806458,
+      0.33167196439343727
+    ],
+    "format_ok": [
+      0.16666666666666666,
+      0.0,
+      0.4166666666666667
+    ],
+    "speech_ok": [
+      0.3333333333333333,
+      -0.16666666666666666,
+      0.8333333333333334
+    ],
+    "lines_valid": [
+      -0.3333333333333333,
+      -0.6666666666666666,
+      0.0
+    ]
+  },
+  "cases": {
+    "no_rag": [
+      {
+        "id": "g01",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 33.881,
+        "line_f1": 0.0,
+        "concept": 0.6666666666666666,
+        "grounded": 0.28205128205128205,
+        "format_ok": 0.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 4,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": true,
+          "bad_emotion": true,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "Vous avez une erreur d'indexation car vous essayez d'accéder à l'élément à l'index 6, qui n'existe pas dans la liste. La fonction range commence à 0, donc l'index 6 correspond à la 7ème position de la liste. Vous devez commencer la boucle à 0.",
+          "display_md": "```python\ndef somme(liste):\n    total = 0\n    for i in range(len(liste) + 1):\n        total += liste[i]\n    return total\n# Le problème est ici : vous essayez d'accéder à l'index 6, qui n'existe pas.\n# La correction est de commencer la boucle à 0.\ndef somme(liste):\n    total = 0\n    for i in range(len(liste) + 1):\n        if i < len(liste) : # Vérifiez si l'index est valide\n            total += liste[i]\n    return total\n```, ",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "neutral",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g02",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 24.18,
+        "line_f1": 0.6666666666666666,
+        "concept": 1.0,
+        "grounded": 0.14285714285714285,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "You're getting an IndexError because the index of the last item in the list is out of range. In Python, list indices start at 0, so the last item is at index n-1, not n.",
+          "display_md": "```python\ndef last_item(items):\n    n = len(items)\n    return items[n]\n```\n\nThis code will throw an IndexError because `n` is equal to the length of the list, and `items[n]` is trying to access an index that doesn't exist. Instead, you should return `items[n-1]` to get the last item in the list.",
+          "highlight_lines": [
+            1,
+            3
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g03",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 16.726,
+        "line_f1": 1.0,
+        "concept": 1.0,
+        "grounded": 0.30434782608695654,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "Il semble que la fonction moyenne soit mal écrite. La fonction sum() renvoie la somme des éléments d'une liste, mais dans ce cas, on veut calculer la moyenne. La moyenne est calculée en divisant la somme par le nombre d'éléments.",
+          "display_md": "```python\ndef moyenne(notes):\n    somme = sum(notes)\n    return somme / len(notes)\n```",
+          "highlight_lines": [
+            3
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g04",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 20.546,
+        "line_f1": 1.0,
+        "concept": 1.0,
+        "grounded": 0.20588235294117646,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "Il semble qu'il y ait une erreur dans la fonction totalprice. La fonction est censée calculer le prix total, mais elle utilise une opération incorrecte. La ligne 4 utilise l'opérateur de soustraction (deux points) pour soustraire chaque prix du total, ce qui est incorrect.",
+          "display_md": "```python\ndef total_price(prices):\n    total = 0\n    for p in prices:\n        total += p  # correction: utiliser l'opérateur d'addition (plus)\n    return total\n```\n",
+          "highlight_lines": [
+            4
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g05",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 19.596,
+        "line_f1": 1.0,
+        "concept": 0.5,
+        "grounded": 0.23529411764705882,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "Il semble qu'il y ait une erreur dans la fonction estadmis. La condition si la note est supérieure à 10 devrait être vraie, mais actuellement, elle est fausse. C'est probablement dû à une erreur de syntaxe ou de logique.",
+          "display_md": "```python\ndef est_admis(note):\n    if note > 10:\n        return True\n    return False\n```\nCette fonction devrait être corrigée pour qu'elle fonctionne correctement. La condition si la note est supérieure à 10 devrait être vraie, car une note de 10 est considérée comme une note admise.",
+          "highlight_lines": [
+            2
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g06",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 21.791,
+        "line_f1": 0.0,
+        "concept": 1.0,
+        "grounded": 0.16216216216216217,
+        "format_ok": 0.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 1,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "A person who is exactly 18 cannot vote because the condition in the function is to check if the age is greater than 18, not greater than or equal to 18. If the age is exactly 18, the function will return False, indicating that the person cannot vote.",
+          "display_md": "# Bug Analysis\n\nThe bug in this code is that the condition in the function is to check if the age is greater than 18, not greater than or equal to 18. This means that a person who is exactly 18 will not be able to vote, which is not the intended behavior.\n\n### Correction\n\nTo fix this bug, we need to change the condition in the function to check if the age is greater than or equal to 18.\n\n```python\ndef can_vote(age):\n    return age >= 18\n```\n\n",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g07",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 21.339,
+        "line_f1": 1.0,
+        "concept": 1.0,
+        "grounded": 0.18604651162790697,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "Vous avez une AttributeError sur NoneType parce que vous essayez d'accéder à une propriété d'un objet qui n'a pas été initialisé. Dans ce cas, le problème est que vous n'avez pas vérifié si l'objet u est None avant de l'utiliser. La ligne 3 du code devrait vérifier si u est None avant de l'utiliser.",
+          "display_md": "```python\ndef nom_majuscule(utilisateurs, uid):\n    u = utilisateurs.get(uid)\n    if u is None:\n        raise ValueError('Utilisateur non trouvé')  # ou vous pouvez renvoyer une valeur par défaut\n    return u.upper()\n```",
+          "highlight_lines": [
+            3
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g08",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 32.671,
+        "line_f1": 1.0,
+        "concept": 0.5,
+        "grounded": 0.15625,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "This function is supposed to return the first digit in a given text, but it doesn't handle the case where there are no digits. When the text has no digit, the function will crash because it's trying to access the first digit of an empty string.",
+          "display_md": "### Code original\n```python\n1 | import re\n2 | \n3 | def first_digit(text):\n4 |     m = re.search(r\"\u0000d\", text)\n5 |     return m.group(0)\n6 | \n### Erreur de syntaxe\nLa ligne 4 a une erreur de syntaxe. La régex \"\\u0000d\" est incorrecte et ne correspond pas à la recherche d'un chiffre. La régex correcte devrait être r\"\u0000d\".\n### Correction\n```python\n1 | import re\n2 | \n3 | def first_digit(text):\n4 |     m = re.search(r\"\u0000d\", text)\n5 |     return m.group(0)\n6 | \n### Code corrigé\nLa ligne 4 a été corrigée pour utiliser la régex correcte pour rechercher un chiffre. La fonction devrait maintenant fonctionner correctement pour les textes contenant des chiffres.",
+          "highlight_lines": [
+            5
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g09",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 29.052,
+        "line_f1": 0.6666666666666666,
+        "concept": 1.0,
+        "grounded": 0.11627906976744186,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "C'est un bug car la liste est stockée dans l'attribut items de la fonction ajouter, ce qui signifie qu'elle est partagée entre toutes les appels de la fonction. Pour résoudre ce problème, il faut utiliser une liste locale dans chaque appel de la fonction.",
+          "display_md": "```python\ndef ajouter(x, items=[]):\n    items.append(x)\n    return items\n```\nCe bug se produit parce que la liste `items` est définie comme une liste par défaut (`[]`), ce qui signifie qu'elle est partagée entre toutes les appels de la fonction. Pour éviter cela, il faut utiliser une liste locale (`[]`) dans chaque appel de la fonction.\nPour résoudre ce problème, on peut modifier la fonction comme suit :\n```python\ndef ajouter(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\nCette modification permet de créer une liste locale dans chaque appel de la fonction, évitant ainsi le partage de la liste entre les appels.",
+          "highlight_lines": [
+            1,
+            2
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g10",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 26.993,
+        "line_f1": 0.6666666666666666,
+        "concept": 0.6666666666666666,
+        "grounded": 0.04918032786885246,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "You're right to notice that your calls are sharing the same tags. This is because you're using a mutable default argument in your function. When you define a function with a mutable default argument, it gets created only once when the function is defined, not each time it's called.",
+          "display_md": "# Le problème\n\nVous utilisez une fonction `add_tag` avec un argument de défaut mutable (`tags=[]`). Cela signifie que la liste `tags` est créée uniquement lors de la définition de la fonction, et non chaque fois que la fonction est appelée. Lorsque vous appelez la fonction, vous modifiez la même liste qui a été créée lors de la définition de la fonction.\n\nCela peut entraîner des problèmes si vous n'êtes pas conscient de cela, car vous pourriez modifier la liste de manière indépendante de vos appels de fonction.",
+          "highlight_lines": [
+            1,
+            2
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g11",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 20.227,
+        "line_f1": 0.6666666666666666,
+        "concept": 1.0,
+        "grounded": 0.2413793103448276,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "Votre fonction somme ne renvoie pas None car elle est correctement écrite. La fonction somme est une fonction qui additionne tous les éléments d'une liste et renvoie le résultat. Dans ce cas, la fonction somme fonctionne correctement et renvoie la somme des éléments de la liste.",
+          "display_md": "```python\ndef somme(liste):\n    total = 0\n    for x in liste:\n        total += x\n    return total\n```\nLa fonction somme est écrite correctement et renvoie la somme des éléments de la liste. Il est possible que vous ayez oublié de la retourner explicitement.",
+          "highlight_lines": [
+            1,
+            4
+          ],
+          "gesture": "point",
+          "emotion": "neutral",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g12",
+        "condition": "no_rag",
+        "error": null,
+        "latency_s": 24.268,
+        "line_f1": 0.0,
+        "concept": 1.0,
+        "grounded": 0.34375,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 0.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 2,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [],
+        "reply": {
+          "speech": "Le problème est que le code retourne le premier nombre qui est pair, mais il ne vérifie pas si tous les nombres sont vérifiés. Il faut ajouter une condition pour vérifier si tous les nombres sont vérifiés avant de retourner le premier nombre pair.",
+          "display_md": "```python\ndef first_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            return n\n        return None\n    return None\n```\nCe code retourne le premier nombre pair, mais il ne vérifie pas si tous les nombres sont vérifiés. Pour résoudre ce problème, nous devons ajouter une condition pour vérifier si tous les nombres sont vérifiés avant de retourner le premier nombre pair.",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      }
+    ],
+    "rag": [
+      {
+        "id": "g01",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 31.638,
+        "line_f1": 1.0,
+        "concept": 1.0,
+        "grounded": 0.5135135135135135,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 1,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "off_by_one#0",
+          "off_by_one#1",
+          "reading_tracebacks#1",
+          "reading_tracebacks#2"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin. La fonction somme() essaie de traiter l'indice n+1, ce qui dépasse le dernier indice de la liste. Cela provoque une IndexError.",
+          "display_md": "### Problème\n`range(len(liste) + 1)` dépasse le dernier indice...\n\n### Corriger la fonction somme()\ndef somme(liste):\n    total = 0\n    for i in range(len(liste)):\n        total += liste[i]\n    return total\n\n### Raison de la correction\nLa fonction somme() devrait s&#39;arrêter à l&#39;indice n, pas à n+1, pour éviter les IndexError.",
+          "highlight_lines": [
+            3
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": [
+            "off_by_one#0"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g02",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 31.873,
+        "line_f1": 1.0,
+        "concept": 0.5,
+        "grounded": 0.5428571428571428,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 1,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "off_by_one#1",
+          "off_by_one#0",
+          "reading_tracebacks#2",
+          "loops_range_enumerate#1"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin. La fonction lastitem() essaie d'accéder à l'élément suivant dans la liste, mais la boucle ne s'arrête pas à la dernière itération. C'est un problème de boucle qui ne s'arrête pas à la fin de la liste.",
+          "display_md": "### Problème\n`range(n + 1)` dépasse le dernier indice...\n\n### Corriger la fonction\n```python\ndef last_item(items):\n    n = len(items) - 1\n    return items[n]\n```",
+          "highlight_lines": [
+            3
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": [
+            "off_by_one#0"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g03",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 23.438,
+        "line_f1": 1.0,
+        "concept": 1.0,
+        "grounded": 0.4642857142857143,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 1,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "wrong_operator#0",
+          "wrong_operator#2",
+          "wrong_condition#0",
+          "wrong_return#0"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin.",
+          "display_md": "### Problème\nLa fonction moyenne calcule la moyenne des notes en multipliant la somme par la longueur du tableau. Cependant, cela donne une moyenne trop faible. Pour corriger cela, nous devons diviser la somme par la longueur du tableau.\n\n`def moyenne(notes):\n    somme = sum(notes)\n    return somme / len(notes)`",
+          "highlight_lines": [
+            3
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g04",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 24.362,
+        "line_f1": 0.0,
+        "concept": 0.5,
+        "grounded": 0.42857142857142855,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 0.0,
+        "n_sources": 1,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 1,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "wrong_operator#0",
+          "wrong_operator#2",
+          "off_by_one#2",
+          "wrong_return#2"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin.",
+          "display_md": "### Problème\nLa boucle itérée dans la fonction `total_price` va un cran trop loin, ce qui rend le calcul de la moyenne incorrect.\n\n`for p in prices:` devrait être `for p in prices:` pour éviter de passer au-delà du dernier élément de la liste.\n\nLa correction est de remplacer la ligne 3 par `for p in prices:`.",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "concerned",
+          "sources": [
+            "off_by_one#2"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g05",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 26.873,
+        "line_f1": 0.0,
+        "concept": 1.0,
+        "grounded": 0.4,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 0.0,
+        "n_sources": 1,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 1,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "wrong_condition#2",
+          "wrong_condition#3",
+          "off_by_one#1",
+          "pytest_basics#3"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin.",
+          "display_md": "### Problème\n`range(n + 1)` dépasse le dernier indice...\n\n### Résolution\nPour résoudre ce problème, il faut décaler la boucle en utilisant `range(n)` au lieu de `range(n + 1)`. Cela nous permet de couvrir les indices de 0 à n-1.\n\n### Code corrigé\n```python\ndef est_admis(note):\n    if note >= 10:\n        return True\n    return False\n```\n",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "concerned",
+          "sources": [
+            "off_by_one#1"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g06",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 24.921,
+        "line_f1": 0.0,
+        "concept": 0.5,
+        "grounded": 0.20512820512820512,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 0.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 1,
+          "invalid_sources": 1,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "wrong_condition#3",
+          "wrong_condition#0",
+          "equality_vs_identity#2",
+          "missing_none_check#2"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin.",
+          "display_md": "### Problème\n`range(n + 1)` dépasse le dernier indice...\n\nCette fonction de boucle va un cran trop loin car elle commence à compter à partir de 0, mais la fonction `range()` prend en entrée la valeur finale, pas la valeur initiale. Pour éviter cela, il faut utiliser `range(n)` au lieu de `range(n + 1)`. Par exemple, si on veut compter de 0 à 17, on devrait utiliser `range(18)`, pas `range(19).",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g07",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 23.7,
+        "line_f1": 1.0,
+        "concept": 1.0,
+        "grounded": 0.59375,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 1,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "missing_none_check#0",
+          "reading_tracebacks#2",
+          "missing_none_check#2",
+          "reading_tracebacks#1"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la fonction demande une valeur de uid sans la vérifier si elle est None.",
+          "display_md": "### Problème\n`utilisateurs.get(uid)` peut renvoyer None si l'uid n'existe pas dans le dictionnaire.\n\nPour éviter cette erreur, il faut vérifier si la valeur renvoyée est None avant de l'utiliser.\n\nCorrect : `u = utilisateurs.get(id); if u is None: return 'inconnu'; nom = u.upper()`",
+          "highlight_lines": [
+            3
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": [
+            "missing_none_check#0"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g08",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 30.118,
+        "line_f1": 0.6666666666666666,
+        "concept": 1.0,
+        "grounded": 0.5,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 1,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "missing_none_check#0",
+          "reading_tracebacks#2",
+          "missing_none_check#2",
+          "reading_tracebacks#1"
+        ],
+        "reply": {
+          "speech": "Il n'y a pas de digit dans le texte, donc la fonction recherche une valeur nulle et renvoie None. La fonction firstdigit ne gère pas ce cas et essaie de récupérer le premier caractère de la valeur nulle, ce qui provoque une erreur.",
+          "display_md": "### Problème\n`re.search(r\\u00e2\\u00bd, text)` ne trouve rien lorsque `text` est vide. La fonction `first_digit` ne vérifie pas si la valeur trouvée est nulle.\n\n### Correction\n```python\ndef first_digit(text):\n    m = re.search(r\\u00e2\\u00bd, text)\n    if m is None:\n        return None\n    return m.group(0)\n```",
+          "highlight_lines": [
+            1,
+            5
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g09",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 43.089,
+        "line_f1": 0.0,
+        "concept": 1.0,
+        "grounded": 0.56,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 0.0,
+        "n_sources": 1,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 1,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "mutable_default#0",
+          "mutable_default#1",
+          "off_by_one#2",
+          "loops_range_enumerate#2"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin.",
+          "display_md": "### Problème\nLa fonction `ajouter` utilise une liste par défaut qui est réinitialisée à chaque appel. Cela signifie que la liste partagée entre les appels est utilisée. Pour éviter cela, il faut spécifier une liste vide par défaut.\n\n### Correction\n```python\ndef ajouter(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\n\n### Raisonnement\nLa valeur par défaut d'un argument est évaluée une seule fois, à la définition de la fonction, pas à chaque appel. Si elle est mutable (liste, dict, set), tous les appels sans argument utilisent le même objet. En utilisant `items=None` et en vérifiant si `items` est `None`, nous pouvons spécifier une liste vide par défaut sans réinitialiser la liste à chaque appel.\n\n### Sources\n[off_by_one#2] Erreur d'indice (off-by-one) : ## Exemple fautif et correction Fautif : for i in range(len(liste) + 1): total += liste[i] Correct : for i in range(len(liste)): total += liste[i] Mieux encore : for x in liste: total += x, qui évite tout calcul d'indice.\n",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "concerned",
+          "sources": [
+            "off_by_one#2"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g10",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 34.62,
+        "line_f1": 0.6666666666666666,
+        "concept": 1.0,
+        "grounded": 0.3103448275862069,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 1.0,
+        "n_sources": 3,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "mutable_default#0",
+          "mutable_default#1",
+          "wrong_condition#1",
+          "off_by_one#2"
+        ],
+        "reply": {
+          "speech": "Your function is using a mutable default argument, which means that every time you call the function, it's using the same list of tags from the previous call. This is why your calls share the same tags.",
+          "display_md": "### Problème\n`tags=[]` est une liste mutable. Lorsque vous définissez une fonction, Python évalue la valeur par défaut de l&#39;argument, qui est ici la liste vide. Cependant, la liste est stockée dans la mémoire, et chaque fois que vous appelez la fonction, vous obtenez une référence à cette même liste. Par conséquent, chaque appel utilise la même liste, ce qui explique que les appels partagent les mêmes tags.\n\n### Correction\nPour éviter cela, vous pouvez utiliser une fonction qui renvoie une copie de la liste, comme ceci : `def add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags",
+          "highlight_lines": [
+            1,
+            2
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": [
+            "mutable_default#0",
+            "wrong_condition#1",
+            "off_by_one#2"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g11",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 25.318,
+        "line_f1": 0.0,
+        "concept": 1.0,
+        "grounded": 0.5675675675675675,
+        "format_ok": 1.0,
+        "speech_ok": 1.0,
+        "lines_valid": 0.0,
+        "n_sources": 0,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 1,
+          "invalid_sources": 1,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": false,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "wrong_return#1",
+          "wrong_return#0",
+          "missing_none_check#1",
+          "missing_none_check#2"
+        ],
+        "reply": {
+          "speech": "Regarde la ligne 3 : la boucle va un cran trop loin.",
+          "display_md": "### Problème\nLa fonction somme renvoie None car la boucle termine dès la première itération en raison d'un return mal indenté.\n\n### Correction\nPour résoudre ce problème, nous devons ajouter un return à la fin de la fonction pour indiquer que la fonction a terminé correctement.\n\n### Code corrigé\n```python\ndef somme(liste):\n    total = 0\n    for x in liste:\n        total += x\n    return total\n```",
+          "highlight_lines": [],
+          "gesture": "explain",
+          "emotion": "concerned",
+          "sources": []
+        },
+        "human_pedagogy_score_0_10": null
+      },
+      {
+        "id": "g12",
+        "condition": "rag",
+        "error": null,
+        "latency_s": 51.213,
+        "line_f1": 1.0,
+        "concept": 1.0,
+        "grounded": 0.5121951219512195,
+        "format_ok": 1.0,
+        "speech_ok": 0.0,
+        "lines_valid": 1.0,
+        "n_sources": 3,
+        "violations": {
+          "missing_keys": 0,
+          "invalid_lines": 0,
+          "invalid_sources": 0,
+          "bad_gesture": false,
+          "bad_emotion": false,
+          "speech_cleaned": true,
+          "unproven_test_claim": false
+        },
+        "retrieved": [
+          "wrong_return#1",
+          "wrong_return#0",
+          "missing_none_check#1",
+          "wrong_condition#3"
+        ],
+        "reply": {
+          "speech": "La fonction firsteven ne vérifie que le premier nombre de la liste. Cela se produit parce que la boucle termine dès la première itération en raison du return mal indenté à la ligne 5.",
+          "display_md": "### Problème\nLa fonction `first_even` ne vérifie que le premier nombre de la liste.\n\n`def first_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            return n\n        return None\n    return None`\n\nLa raison est que la boucle termine dès la première itération en raison du return mal indenté à la ligne 5. Pour résoudre ce problème, nous devons ajouter un return None après la boucle pour garantir que la fonction renvoie toujours un résultat.\n\n### Correction\n```python\ndef first_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            return n\n    return None\n```",
+          "highlight_lines": [
+            5
+          ],
+          "gesture": "point",
+          "emotion": "concerned",
+          "sources": [
+            "wrong_return#0",
+            "missing_none_check#1",
+            "wrong_condition#3"
+          ]
+        },
+        "human_pedagogy_score_0_10": null
+      }
+    ]
+  }
+}

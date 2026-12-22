@@ -1,0 +1,6 @@
+store/
+__pycache__/
+.pytest_cache/
+# Sorties de test (embedder de hachage / LLM factice) : ne jamais les versionner ni les citer
+results/*_HASHING*
+results/*_FAKE*

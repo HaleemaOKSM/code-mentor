@@ -1,0 +1,268 @@
+[
+ {
+  "id": "g01",
+  "lang": "fr",
+  "label": "off_by_one",
+  "code": "def somme(liste):\n    total = 0\n    for i in range(len(liste) + 1):\n        total += liste[i]\n    return total\n",
+  "gold_lines": [
+   3
+  ],
+  "question": "Pourquoi j'ai une IndexError ?",
+  "concepts": [
+   [
+    "range"
+   ],
+   [
+    "indice",
+    "index"
+   ],
+   [
+    "dernier",
+    "fin",
+    "exclu",
+    "n-1",
+    "trop loin"
+   ]
+  ]
+ },
+ {
+  "id": "g02",
+  "lang": "en",
+  "label": "off_by_one",
+  "code": "def last_item(items):\n    n = len(items)\n    return items[n]\n",
+  "gold_lines": [
+   3
+  ],
+  "question": "Why do I get an IndexError here?",
+  "concepts": [
+   [
+    "index"
+   ],
+   [
+    "len",
+    "length",
+    "n - 1",
+    "n-1",
+    "last"
+   ]
+  ]
+ },
+ {
+  "id": "g03",
+  "lang": "fr",
+  "label": "wrong_operator",
+  "code": "def moyenne(notes):\n    somme = sum(notes)\n    return somme * len(notes)\n",
+  "gold_lines": [
+   3
+  ],
+  "question": "Ma moyenne est fausse, pourquoi ?",
+  "concepts": [
+   [
+    "diviser",
+    "division",
+    "/"
+   ],
+   [
+    "moyenne"
+   ]
+  ]
+ },
+ {
+  "id": "g04",
+  "lang": "en",
+  "label": "wrong_operator",
+  "code": "def total_price(prices):\n    total = 0\n    for p in prices:\n        total -= p\n    return total\n",
+  "gold_lines": [
+   4
+  ],
+  "question": "My total is negative, what is wrong?",
+  "concepts": [
+   [
+    "+",
+    "add",
+    "plus",
+    "subtract",
+    "minus",
+    "sign"
+   ],
+   [
+    "total"
+   ]
+  ]
+ },
+ {
+  "id": "g05",
+  "lang": "fr",
+  "label": "wrong_condition",
+  "code": "def est_admis(note):\n    if note > 10:\n        return True\n    return False\n",
+  "gold_lines": [
+   2
+  ],
+  "question": "Une note de 10 devrait être admise, pourquoi ça échoue ?",
+  "concepts": [
+   [
+    "10"
+   ],
+   [
+    ">=",
+    "superieur ou egal",
+    "borne",
+    "limite",
+    "egal"
+   ]
+  ]
+ },
+ {
+  "id": "g06",
+  "lang": "en",
+  "label": "wrong_condition",
+  "code": "def can_vote(age):\n    return age > 18\n",
+  "gold_lines": [
+   2
+  ],
+  "question": "A person who is exactly 18 cannot vote, why?",
+  "concepts": [
+   [
+    "18"
+   ],
+   [
+    ">=",
+    "boundary",
+    "equal",
+    "inclusive",
+    "limit"
+   ]
+  ]
+ },
+ {
+  "id": "g07",
+  "lang": "fr",
+  "label": "missing_none_check",
+  "code": "def nom_majuscule(utilisateurs, uid):\n    u = utilisateurs.get(uid)\n    return u.upper()\n",
+  "gold_lines": [
+   3
+  ],
+  "question": "J'ai une AttributeError sur NoneType, pourquoi ?",
+  "concepts": [
+   [
+    "none"
+   ],
+   [
+    "get"
+   ],
+   [
+    "verifier",
+    "tester",
+    "is none",
+    "condition",
+    "if"
+   ]
+  ]
+ },
+ {
+  "id": "g08",
+  "lang": "en",
+  "label": "missing_none_check",
+  "code": "import re\n\ndef first_digit(text):\n    m = re.search(r\"\\d\", text)\n    return m.group(0)\n",
+  "gold_lines": [
+   5
+  ],
+  "question": "It crashes when the text has no digit, why?",
+  "concepts": [
+   [
+    "none"
+   ],
+   [
+    "match",
+    "search"
+   ]
+  ]
+ },
+ {
+  "id": "g09",
+  "lang": "fr",
+  "label": "mutable_default",
+  "code": "def ajouter(x, items=[]):\n    items.append(x)\n    return items\n",
+  "gold_lines": [
+   1
+  ],
+  "question": "Ma liste garde les anciennes valeurs entre les appels, pourquoi ?",
+  "concepts": [
+   [
+    "defaut",
+    "default"
+   ],
+   [
+    "liste",
+    "list"
+   ],
+   [
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "g10",
+  "lang": "en",
+  "label": "mutable_default",
+  "code": "def add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n",
+  "gold_lines": [
+   1
+  ],
+  "question": "Why do my calls share the same tags?",
+  "concepts": [
+   [
+    "default"
+   ],
+   [
+    "shared",
+    "same",
+    "once",
+    "evaluated",
+    "definition"
+   ],
+   [
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "g11",
+  "lang": "fr",
+  "label": "wrong_return",
+  "code": "def somme(liste):\n    total = 0\n    for x in liste:\n        total += x\n",
+  "gold_lines": [
+   4
+  ],
+  "question": "Ma fonction renvoie None, pourquoi ?",
+  "concepts": [
+   [
+    "return"
+   ],
+   [
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "g12",
+  "lang": "en",
+  "label": "wrong_return",
+  "code": "def first_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            return n\n        return None\n",
+  "gold_lines": [
+   5
+  ],
+  "question": "It only checks the first number, why?",
+  "concepts": [
+   [
+    "return"
+   ],
+   [
+    "loop",
+    "boucle",
+    "first",
+    "iteration"
+   ]
+  ]
+ }
+]

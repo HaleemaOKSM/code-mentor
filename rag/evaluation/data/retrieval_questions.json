@@ -1,0 +1,418 @@
+[
+ {
+  "id": "q01",
+  "q": "Pourquoi ma boucle for provoque une IndexError à la dernière itération ?",
+  "lang": "fr",
+  "expected": [
+   "off_by_one"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q02",
+  "q": "Mon programme traite un élément de trop avec range(len(liste) + 1), pourquoi ?",
+  "lang": "fr",
+  "expected": [
+   "off_by_one"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q03",
+  "q": "Why does my loop go one element too far with range(n + 1)?",
+  "lang": "en",
+  "expected": [
+   "off_by_one"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q04",
+  "q": "My for loop skips the last element of the list, is range off by one?",
+  "lang": "en",
+  "expected": [
+   "off_by_one",
+   "loops_range_enumerate"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q05",
+  "q": "لماذا تظهر لي رسالة خطأ في الفهرس عند آخر تكرار في الحلقة؟",
+  "lang": "ar",
+  "expected": [
+   "off_by_one",
+   "loops_range_enumerate",
+   "reading_tracebacks"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q06",
+  "q": "Ma fonction renvoie un mauvais total, j'ai peut-être utilisé - au lieu de +",
+  "lang": "fr",
+  "expected": [
+   "wrong_operator"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q07",
+  "q": "Ma moyenne est complètement fausse, j'ai multiplié au lieu de diviser",
+  "lang": "fr",
+  "expected": [
+   "wrong_operator"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q08",
+  "q": "Why is my average wrong? I used * instead of /",
+  "lang": "en",
+  "expected": [
+   "wrong_operator"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q09",
+  "q": "الناتج النهائي خاطئ لأنني استخدمت عملية الطرح بدل الجمع",
+  "lang": "ar",
+  "expected": [
+   "wrong_operator"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q10",
+  "q": "Ma condition < devrait inclure la borne, faut-il utiliser <= ?",
+  "lang": "fr",
+  "expected": [
+   "wrong_condition"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q11",
+  "q": "Mon test sur l'âge minimum échoue exactement pour la valeur limite",
+  "lang": "fr",
+  "expected": [
+   "wrong_condition"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q12",
+  "q": "My if statement skips the boundary value, which comparison is right?",
+  "lang": "en",
+  "expected": [
+   "wrong_condition"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q13",
+  "q": "Should I write > or >= when the threshold itself is allowed?",
+  "lang": "en",
+  "expected": [
+   "wrong_condition"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q14",
+  "q": "J'ai une AttributeError: 'NoneType' object has no attribute",
+  "lang": "fr",
+  "expected": [
+   "missing_none_check",
+   "reading_tracebacks"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q15",
+  "q": "Comment vérifier qu'un résultat n'est pas None avant de l'utiliser ?",
+  "lang": "fr",
+  "expected": [
+   "missing_none_check"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q16",
+  "q": "How do I check for None before calling a method?",
+  "lang": "en",
+  "expected": [
+   "missing_none_check"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q17",
+  "q": "ظهر خطأ NoneType ليس لديه سمة، كيف أتحقق من None؟",
+  "lang": "ar",
+  "expected": [
+   "missing_none_check"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q18",
+  "q": "Ma liste garde les valeurs des appels précédents de la fonction",
+  "lang": "fr",
+  "expected": [
+   "mutable_default"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q19",
+  "q": "Pourquoi un argument par défaut égal à [] pose problème ?",
+  "lang": "fr",
+  "expected": [
+   "mutable_default"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q20",
+  "q": "Why does def f(x, items=[]) behave strangely between calls?",
+  "lang": "en",
+  "expected": [
+   "mutable_default"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q21",
+  "q": "My function remembers data from previous calls, the default list is shared",
+  "lang": "en",
+  "expected": [
+   "mutable_default"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q22",
+  "q": "Ma fonction retourne None au lieu du résultat",
+  "lang": "fr",
+  "expected": [
+   "wrong_return"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q23",
+  "q": "J'ai oublié le return et j'obtiens None, comment corriger ?",
+  "lang": "fr",
+  "expected": [
+   "wrong_return"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q24",
+  "q": "My function computes the value but I get None, what is missing?",
+  "lang": "en",
+  "expected": [
+   "wrong_return"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q25",
+  "q": "My function returns after the first iteration of the loop, why?",
+  "lang": "en",
+  "expected": [
+   "wrong_return"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q26",
+  "q": "Comment écrire un test unitaire avec pytest ?",
+  "lang": "fr",
+  "expected": [
+   "pytest_basics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q27",
+  "q": "Comment lire un échec d'assertion dans pytest ?",
+  "lang": "fr",
+  "expected": [
+   "pytest_basics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q28",
+  "q": "How do I run pytest and read a failing assertion?",
+  "lang": "en",
+  "expected": [
+   "pytest_basics"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q29",
+  "q": "كيف أكتب اختبار وحدة باستخدام pytest؟",
+  "lang": "ar",
+  "expected": [
+   "pytest_basics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q30",
+  "q": "Quelles sont les conventions de nommage et d'indentation de PEP 8 ?",
+  "lang": "fr",
+  "expected": [
+   "pep8_basics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q31",
+  "q": "What naming conventions does PEP 8 recommend for functions and variables?",
+  "lang": "en",
+  "expected": [
+   "pep8_basics"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q32",
+  "q": "How many spaces for indentation in the Python style guide?",
+  "lang": "en",
+  "expected": [
+   "pep8_basics"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q33",
+  "q": "Comment lire un traceback Python pour trouver la ligne qui plante ?",
+  "lang": "fr",
+  "expected": [
+   "reading_tracebacks"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q34",
+  "q": "How do I read a Python traceback from bottom to top?",
+  "lang": "en",
+  "expected": [
+   "reading_tracebacks"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q35",
+  "q": "What does the last line of a traceback tell me?",
+  "lang": "en",
+  "expected": [
+   "reading_tracebacks"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q36",
+  "q": "Comment parcourir une liste avec son indice avec enumerate ?",
+  "lang": "fr",
+  "expected": [
+   "loops_range_enumerate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q37",
+  "q": "What is the difference between range(n) and range(1, n + 1)?",
+  "lang": "en",
+  "expected": [
+   "loops_range_enumerate",
+   "off_by_one"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q38",
+  "q": "Que génère exactement range(5) ?",
+  "lang": "fr",
+  "expected": [
+   "loops_range_enumerate"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q39",
+  "q": "Quelle est la différence entre == et is en Python ?",
+  "lang": "fr",
+  "expected": [
+   "equality_vs_identity"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "q40",
+  "q": "When should I use is instead of == in Python?",
+  "lang": "en",
+  "expected": [
+   "equality_vs_identity"
+  ],
+  "split": "dev"
+ },
+ {
+  "id": "q41",
+  "q": "Why does comparing a list with is return False although they look equal?",
+  "lang": "en",
+  "expected": [
+   "equality_vs_identity"
+  ],
+  "split": "test"
+ },
+ {
+  "id": "oos01",
+  "q": "Quelle est la meilleure recette de couscous ?",
+  "lang": "fr",
+  "expected": [],
+  "split": "oos"
+ },
+ {
+  "id": "oos02",
+  "q": "Who won the football world cup in 2018?",
+  "lang": "en",
+  "expected": [],
+  "split": "oos"
+ },
+ {
+  "id": "oos03",
+  "q": "Comment réparer un moteur de voiture qui ne démarre pas ?",
+  "lang": "fr",
+  "expected": [],
+  "split": "oos"
+ },
+ {
+  "id": "oos04",
+  "q": "ما هي عاصمة المغرب؟",
+  "lang": "ar",
+  "expected": [],
+  "split": "oos"
+ },
+ {
+  "id": "oos05",
+  "q": "What is the weather like in Paris today?",
+  "lang": "en",
+  "expected": [],
+  "split": "oos"
+ },
+ {
+  "id": "oos06",
+  "q": "Explain quantum entanglement in simple words",
+  "lang": "en",
+  "expected": [],
+  "split": "oos"
+ }
+]

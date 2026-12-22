@@ -1,0 +1,7 @@
+# Tout est gratuit et open source. Python >= 3.10
+numpy>=1.26
+sentence-transformers>=3.0     # modèle d'embeddings multilingue (téléchargé une fois)
+requests>=2.31                 # client Ollama
+beautifulsoup4>=4.12           # fetch_docs.py
+matplotlib>=3.8                # graphiques d'évaluation
+pytest>=8.0                    # tests unitaires
