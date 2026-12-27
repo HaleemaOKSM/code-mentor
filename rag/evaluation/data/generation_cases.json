@@ -264,5 +264,132 @@
     "iteration"
    ]
   ]
+ },
+ {
+  "id": "g13",
+  "lang": "fr",
+  "label": "wrong_operator",
+  "code": "def nb_pages(total, par_page):\n    return total / par_page\n",
+  "gold_lines": [
+   2
+  ],
+  "question": "Je veux un nombre entier de pages mais j'obtiens 2.5, pourquoi ?",
+  "concepts": [
+   [
+    "//",
+    "division entiere"
+   ],
+   [
+    "flottant",
+    "float",
+    "reste",
+    "entier"
+   ]
+  ]
+ },
+ {
+  "id": "g14",
+  "lang": "en",
+  "label": "wrong_condition",
+  "code": "def in_range(x):\n    return x > 0 or x < 10\n",
+  "gold_lines": [
+   2
+  ],
+  "question": "This returns True for every number, why?",
+  "concepts": [
+   [
+    "and"
+   ],
+   [
+    "or"
+   ]
+  ]
+ },
+ {
+  "id": "g15",
+  "lang": "fr",
+  "label": "wrong_return",
+  "code": "def contient(liste, x):\n    for e in liste:\n        if e == x:\n            return True\n        return False\n",
+  "gold_lines": [
+   5
+  ],
+  "question": "Ma fonction dit False alors que l'élément est dans la liste, pourquoi ?",
+  "concepts": [
+   [
+    "return"
+   ],
+   [
+    "boucle",
+    "iteration",
+    "premier"
+   ]
+  ]
+ },
+ {
+  "id": "g16",
+  "lang": "en",
+  "label": "mutable_default",
+  "code": "def register(name, registry={}):\n    registry[name] = True\n    return registry\n",
+  "gold_lines": [
+   1
+  ],
+  "question": "The registry keeps old names between calls, why?",
+  "concepts": [
+   [
+    "default"
+   ],
+   [
+    "dict",
+    "dictionary"
+   ],
+   [
+    "none"
+   ]
+  ]
+ },
+ {
+  "id": "g17",
+  "lang": "fr",
+  "label": "off_by_one",
+  "code": "def compter(n):\n    i = 0\n    while i <= n:\n        i += 1\n    return i\n",
+  "gold_lines": [
+   3
+  ],
+  "question": "compter(3) renvoie 4 au lieu de 3, pourquoi ?",
+  "concepts": [
+   [
+    "<="
+   ],
+   [
+    "<",
+    "borne",
+    "un de trop",
+    "itération",
+    "iteration"
+   ]
+  ]
+ },
+ {
+  "id": "g18",
+  "lang": "en",
+  "label": "missing_none_check",
+  "code": "def get_port(config):\n    return int(config.get(\"port\"))\n",
+  "gold_lines": [
+   2
+  ],
+  "question": "It crashes when the config has no port, why?",
+  "concepts": [
+   [
+    "none"
+   ],
+   [
+    "get"
+   ],
+   [
+    "default",
+    "check",
+    "if"
+   ]
+  ]
  }
 ]

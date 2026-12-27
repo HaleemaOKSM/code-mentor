@@ -1,0 +1,763 @@
+{
+  "embedder": "intfloat/multilingual-e5-small",
+  "n_chunks": 155,
+  "tuned": {
+    "rrf_k": 10,
+    "candidates": 20
+  },
+  "tuning_grid": [
+    {
+      "rrf_k": 10,
+      "candidates": 10,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 10,
+      "candidates": 20,
+      "dev_mrr": 0.9009009009009008
+    },
+    {
+      "rrf_k": 10,
+      "candidates": 40,
+      "dev_mrr": 0.9009009009009008
+    },
+    {
+      "rrf_k": 30,
+      "candidates": 10,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 30,
+      "candidates": 20,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 30,
+      "candidates": 40,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 60,
+      "candidates": 10,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 60,
+      "candidates": 20,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 60,
+      "candidates": 40,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 100,
+      "candidates": 10,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 100,
+      "candidates": 20,
+      "dev_mrr": 0.8963963963963963
+    },
+    {
+      "rrf_k": 100,
+      "candidates": 40,
+      "dev_mrr": 0.8963963963963963
+    }
+  ],
+  "summary_test": {
+    "bm25": {
+      "hit@1": [
+        0.6712328767123288,
+        0.5616438356164384,
+        0.7808219178082192
+      ],
+      "hit@3": [
+        0.8082191780821918,
+        0.7123287671232876,
+        0.8904109589041096
+      ],
+      "hit@5": [
+        0.8493150684931506,
+        0.7671232876712328,
+        0.9315068493150684
+      ],
+      "mrr": [
+        0.7431506849315068,
+        0.6540810502283104,
+        0.8264840182648401
+      ],
+      "ndcg@5": [
+        0.7099966739694106,
+        0.6310914090050698,
+        0.787740576653518
+      ],
+      "recall@5": [
+        0.7819634703196346,
+        0.7009132420091324,
+        0.865296803652968
+      ]
+    },
+    "dense": {
+      "hit@1": [
+        0.726027397260274,
+        0.6164383561643836,
+        0.821917808219178
+      ],
+      "hit@3": [
+        0.8356164383561644,
+        0.7397260273972602,
+        0.9178082191780822
+      ],
+      "hit@5": [
+        0.9041095890410958,
+        0.8356164383561644,
+        0.958904109589041
+      ],
+      "mrr": [
+        0.7904109589041095,
+        0.7063812785388127,
+        0.866923515981735
+      ],
+      "ndcg@5": [
+        0.7606143863977134,
+        0.6832665293420477,
+        0.8345475248123851
+      ],
+      "recall@5": [
+        0.821917808219178,
+        0.7420091324200913,
+        0.8949771689497719
+      ]
+    },
+    "hybrid": {
+      "hit@1": [
+        0.6986301369863014,
+        0.589041095890411,
+        0.7945205479452054
+      ],
+      "hit@3": [
+        0.8904109589041096,
+        0.821917808219178,
+        0.958904109589041
+      ],
+      "hit@5": [
+        0.9452054794520548,
+        0.8904109589041096,
+        0.9863013698630136
+      ],
+      "mrr": [
+        0.7915525114155251,
+        0.7168835616438355,
+        0.8664497716894977
+      ],
+      "ndcg@5": [
+        0.7783807067953006,
+        0.7112871204934548,
+        0.842200375077216
+      ],
+      "recall@5": [
+        0.8755707762557077,
+        0.812785388127854,
+        0.9383561643835616
+      ]
+    }
+  },
+  "summary_dev": {
+    "bm25": {
+      "hit@1": [
+        0.918918918918919,
+        0.8378378378378378,
+        1.0
+      ],
+      "hit@3": [
+        0.9459459459459459,
+        0.8648648648648649,
+        1.0
+      ],
+      "hit@5": [
+        0.972972972972973,
+        0.918918918918919,
+        1.0
+      ],
+      "mrr": [
+        0.9391891891891891,
+        0.8648648648648649,
+        1.0
+      ],
+      "ndcg@5": [
+        0.855311213615467,
+        0.7792801012371141,
+        0.9216512808920676
+      ],
+      "recall@5": [
+        0.8603603603603603,
+        0.7747747747747749,
+        0.9324324324324325
+      ]
+    },
+    "dense": {
+      "hit@1": [
+        0.8648648648648649,
+        0.7567567567567568,
+        0.972972972972973
+      ],
+      "hit@3": [
+        0.9459459459459459,
+        0.8648648648648649,
+        1.0
+      ],
+      "hit@5": [
+        0.972972972972973,
+        0.918918918918919,
+        1.0
+      ],
+      "mrr": [
+        0.9108108108108108,
+        0.835135135135135,
+        0.9783783783783785
+      ],
+      "ndcg@5": [
+        0.8352124397592375,
+        0.7546273245174023,
+        0.9111669250569762
+      ],
+      "recall@5": [
+        0.8558558558558558,
+        0.7656531531531531,
+        0.9324324324324325
+      ]
+    },
+    "hybrid": {
+      "hit@1": [
+        0.8378378378378378,
+        0.7297297297297297,
+        0.9459459459459459
+      ],
+      "hit@3": [
+        0.972972972972973,
+        0.918918918918919,
+        1.0
+      ],
+      "hit@5": [
+        0.972972972972973,
+        0.918918918918919,
+        1.0
+      ],
+      "mrr": [
+        0.9009009009009008,
+        0.8243243243243243,
+        0.972972972972973
+      ],
+      "ndcg@5": [
+        0.8355336454641002,
+        0.7587045807518993,
+        0.9072444908667527
+      ],
+      "recall@5": [
+        0.8603603603603603,
+        0.7747747747747747,
+        0.9324324324324322
+      ]
+    }
+  },
+  "summary_all": {
+    "bm25": {
+      "hit@1": [
+        0.7545454545454545,
+        0.6727272727272727,
+        0.8272727272727273
+      ],
+      "hit@3": [
+        0.8545454545454545,
+        0.7818181818181819,
+        0.9181818181818182
+      ],
+      "hit@5": [
+        0.8909090909090909,
+        0.8272727272727273,
+        0.9454545454545454
+      ],
+      "mrr": [
+        0.8090909090909091,
+        0.7401515151515152,
+        0.8712499999999999
+      ],
+      "ndcg@5": [
+        0.7588752009412658,
+        0.6973691624576468,
+        0.8151793016372246
+      ],
+      "recall@5": [
+        0.8083333333333333,
+        0.7424053030303028,
+        0.8666666666666668
+      ]
+    },
+    "dense": {
+      "hit@1": [
+        0.7727272727272727,
+        0.6909090909090909,
+        0.8454545454545455
+      ],
+      "hit@3": [
+        0.8727272727272727,
+        0.8090909090909091,
+        0.9363636363636364
+      ],
+      "hit@5": [
+        0.9272727272727272,
+        0.8727272727272727,
+        0.9727272727272728
+      ],
+      "mrr": [
+        0.8309090909090908,
+        0.7681590909090908,
+        0.8896969696969698
+      ],
+      "ndcg@5": [
+        0.7857064588920443,
+        0.7276152611401332,
+        0.840423695664086
+      ],
+      "recall@5": [
+        0.8333333333333334,
+        0.7742424242424243,
+        0.8863636363636364
+      ]
+    },
+    "hybrid": {
+      "hit@1": [
+        0.7454545454545455,
+        0.6636363636363637,
+        0.8272727272727273
+      ],
+      "hit@3": [
+        0.9181818181818182,
+        0.8636363636363636,
+        0.9636363636363636
+      ],
+      "hit@5": [
+        0.9545454545454546,
+        0.9090909090909091,
+        0.990909090909091
+      ],
+      "mrr": [
+        0.8283333333333333,
+        0.7692310606060605,
+        0.8856136363636362
+      ],
+      "ndcg@5": [
+        0.797604877074806,
+        0.7458990692425707,
+        0.8468850069171726
+      ],
+      "recall@5": [
+        0.8704545454545455,
+        0.8204356060606061,
+        0.9151515151515152
+      ]
+    }
+  },
+  "per_language_mrr": {
+    "ar": {
+      "bm25": [
+        0.45370370370370366,
+        0.1849537037037037,
+        0.7222222222222222
+      ],
+      "dense": [
+        0.8425925925925926,
+        0.6111111111111112,
+        1.0
+      ],
+      "hybrid": [
+        0.8425925925925926,
+        0.6111111111111112,
+        1.0
+      ]
+    },
+    "en": {
+      "bm25": [
+        0.6957364341085271,
+        0.5717054263565892,
+        0.8140019379844958
+      ],
+      "dense": [
+        0.7294573643410852,
+        0.6119961240310078,
+        0.8379844961240309
+      ],
+      "hybrid": [
+        0.6868217054263567,
+        0.5755813953488372,
+        0.795377906976744
+      ]
+    },
+    "fr": {
+      "bm25": [
+        0.9482758620689655,
+        0.896551724137931,
+        0.9913793103448276
+      ],
+      "dense": [
+        0.9043103448275862,
+        0.8361853448275861,
+        0.9637931034482758
+      ],
+      "hybrid": [
+        0.9310344827586207,
+        0.8790948275862069,
+        0.9741379310344828
+      ]
+    }
+  },
+  "language_counts": {
+    "fr": 58,
+    "en": 43,
+    "ar": 9
+  },
+  "rank_counts": {
+    "bm25": {
+      "1": 83,
+      "4": 4,
+      "absent": 12,
+      "2": 8,
+      "3": 3
+    },
+    "dense": {
+      "1": 85,
+      "2": 8,
+      "5": 2,
+      "absent": 8,
+      "3": 3,
+      "4": 4
+    },
+    "hybrid": {
+      "1": 82,
+      "2": 11,
+      "3": 8,
+      "absent": 5,
+      "5": 1,
+      "4": 3
+    }
+  },
+  "latency_ms": {
+    "bm25": {
+      "p50": 0.07315000402741134,
+      "p95": 0.10555998887866735
+    },
+    "dense": {
+      "p50": 14.746050001122057,
+      "p95": 15.95318998734001
+    },
+    "hybrid": {
+      "p50": 14.858100010314956,
+      "p95": 16.08415500377305
+    }
+  },
+  "scope_detection": {
+    "auc": 0.9924242424242424,
+    "threshold": 0.8249936699867249,
+    "youden_j": 0.9727272727272728,
+    "in_scope_mean": 0.8730290526693517,
+    "out_scope_mean": 0.7613810102144877
+  },
+  "errors_hybrid_test": [
+    {
+      "id": "q02",
+      "q": "Mon programme traite un élément de trop avec range(len(liste) + 1), pourquoi ?",
+      "expected": [
+        "off_by_one",
+        "off_by_one_en"
+      ],
+      "got_top3": [
+        "off_by_one_slices",
+        "off_by_one",
+        "loops_range_enumerate"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q05",
+      "q": "لماذا تظهر لي رسالة خطأ في الفهرس عند آخر تكرار في الحلقة؟",
+      "expected": [
+        "off_by_one",
+        "loops_range_enumerate",
+        "reading_tracebacks",
+        "off_by_one_en"
+      ],
+      "got_top3": [
+        "wrong_return",
+        "wrong_return_en",
+        "reading_tracebacks"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q20",
+      "q": "Why does def f(x, items=[]) behave strangely between calls?",
+      "expected": [
+        "mutable_default",
+        "mutable_default_en",
+        "mutable_default_dict_set"
+      ],
+      "got_top3": [
+        "wrong_return_en",
+        "off_by_one_en",
+        "mutable_default"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q41",
+      "q": "Why does comparing a list with is return False although they look equal?",
+      "expected": [
+        "equality_vs_identity"
+      ],
+      "got_top3": [
+        "wrong_return_en",
+        "equality_vs_identity",
+        "mutable_default_en"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q43",
+      "q": "What does a negative index like list[-1] return and what does a slice exclude?",
+      "expected": [
+        "off_by_one_slices"
+      ],
+      "got_top3": [
+        "off_by_one_en",
+        "wrong_return_en",
+        "mutable_default_en"
+      ],
+      "rank": null
+    },
+    {
+      "id": "q46",
+      "q": "My while loop counter ends at n + 1, why?",
+      "expected": [
+        "off_by_one_while"
+      ],
+      "got_top3": [
+        "wrong_return_en",
+        "off_by_one_en",
+        "off_by_one_while"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q49",
+      "q": "How do I check that a number is between 0 and 10 with and / or?",
+      "expected": [
+        "wrong_condition_and_or"
+      ],
+      "got_top3": [
+        "off_by_one_en",
+        "wrong_return_en",
+        "wrong_condition_en"
+      ],
+      "rank": null
+    },
+    {
+      "id": "q52",
+      "q": "How do I compare two floating point numbers safely in Python?",
+      "expected": [
+        "wrong_condition_float"
+      ],
+      "got_top3": [
+        "off_by_one_en",
+        "wrong_return_en",
+        "wrong_operator_en"
+      ],
+      "rank": 5
+    },
+    {
+      "id": "q58",
+      "q": "Why do all instances of my class share the same list attribute?",
+      "expected": [
+        "mutable_default_dict_set"
+      ],
+      "got_top3": [
+        "mutable_default_en",
+        "mutable_default_dict_set",
+        "off_by_one_en"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q64",
+      "q": "What is the difference between print and return in a function?",
+      "expected": [
+        "return_vs_print"
+      ],
+      "got_top3": [
+        "wrong_return_en",
+        "return_vs_print",
+        "missing_none_check_en"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q67",
+      "q": "Why does 7 // 2 give 3 and -7 // 2 give -4?",
+      "expected": [
+        "integer_division_modulo"
+      ],
+      "got_top3": [
+        "wrong_operator_en",
+        "integer_division_modulo",
+        "operator_precedence"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q70",
+      "q": "What is the difference between = and == in Python?",
+      "expected": [
+        "assignment_vs_comparison",
+        "equality_vs_identity"
+      ],
+      "got_top3": [
+        "off_by_one_en",
+        "wrong_operator_en",
+        "wrong_return_en"
+      ],
+      "rank": 4
+    },
+    {
+      "id": "q73",
+      "q": "In which order does Python evaluate arithmetic operators?",
+      "expected": [
+        "operator_precedence"
+      ],
+      "got_top3": [
+        "wrong_operator_en",
+        "off_by_one_en",
+        "wrong_operator"
+      ],
+      "rank": 4
+    },
+    {
+      "id": "q74",
+      "q": "Why is -2 ** 2 equal to -4?",
+      "expected": [
+        "operator_precedence"
+      ],
+      "got_top3": [
+        "wrong_operator_en",
+        "wrong_condition_en",
+        "operator_precedence"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q76",
+      "q": "How can I read a dictionary key that may be missing?",
+      "expected": [
+        "keyerror_dict"
+      ],
+      "got_top3": [
+        "missing_none_check_en",
+        "mutable_default_en",
+        "keyerror_dict"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q88",
+      "q": "How do I stop an infinite while loop and prevent it?",
+      "expected": [
+        "infinite_loop_while"
+      ],
+      "got_top3": [
+        "wrong_return_en",
+        "off_by_one_en",
+        "infinite_loop_while"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q92",
+      "q": "Comment remplacer une lettre dans une chaîne Python ?",
+      "expected": [
+        "string_immutability"
+      ],
+      "got_top3": [
+        "typeerror_basics",
+        "string_immutability",
+        "equality_vs_identity"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q94",
+      "q": "Why is a bare except clause considered bad practice?",
+      "expected": [
+        "exceptions_try_except"
+      ],
+      "got_top3": [
+        "wrong_operator_en",
+        "exceptions_try_except",
+        "wrong_condition_en"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "q98",
+      "q": "كيف أشغل نفس الاختبار بعدة قيم في pytest؟",
+      "expected": [
+        "pytest_parametrize"
+      ],
+      "got_top3": [
+        "pytest_basics",
+        "wrong_condition_float",
+        "pytest_fixtures_basics"
+      ],
+      "rank": 4
+    },
+    {
+      "id": "q100",
+      "q": "How can pytest give each test a temporary file?",
+      "expected": [
+        "pytest_fixtures_basics"
+      ],
+      "got_top3": [
+        "pytest_basics",
+        "wrong_operator_en",
+        "pytest_fixtures_basics"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "q103",
+      "q": "Which edge cases should I include in my unit tests?",
+      "expected": [
+        "testing_edge_cases"
+      ],
+      "got_top3": [
+        "off_by_one_en",
+        "pytest_basics",
+        "pytest_parametrize"
+      ],
+      "rank": null
+    },
+    {
+      "id": "q109",
+      "q": "What should a comment explain according to Python conventions?",
+      "expected": [
+        "docstrings_and_comments"
+      ],
+      "got_top3": [
+        "pep8_basics",
+        "wrong_operator_en",
+        "pytest_basics"
+      ],
+      "rank": null
+    }
+  ]
+}

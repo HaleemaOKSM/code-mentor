@@ -2,7 +2,8 @@ import pytest
 
 from rag.llm import FakeLLM, LLMError, parse_json_loose
 from rag.mentor import (Mentor, build_query, candidate_lines, claims_tests_pass, clean_speech,
-                        sanitize_reply)
+                        ranked_candidates, render_user_message, sanitize_reply)
+from rag.prompts import shows_scores, system_prompt
 
 FINDINGS = {"cls": {"label": "off_by_one", "confidence": 0.9, "abstain": False,
                     "suspect_lines": [{"line": 3, "score": 0.6}]},
@@ -124,3 +125,42 @@ def test_mentor_survives_llm_failure():
         raise LLMError("down")
     reply, meta = Mentor(FakeLLM(boom)).explain_with_meta("a", FINDINGS, DOCS, [], "fr")
     assert reply["gesture"] == "idle" and reply["highlight_lines"] == [] and meta["error"] == "down"
+
+
+# ------------------------------- prompt v2 / v3 ----------------------------------
+SCORED = {"cls": {"label": "off_by_one", "confidence": 0.9, "abstain": False,
+                  "suspect_lines": [{"line": 1, "score": 0.3}, {"line": 3, "score": 0.7}]},
+          "static": [{"line": 2, "msg": "x"}]}
+
+
+def test_ranked_candidates_scored_first_by_descending_score_then_static():
+    assert ranked_candidates(SCORED) == [(3, 0.7), (1, 0.3), (2, None)]
+
+
+def test_v3_shows_scores_and_v2_does_not():
+    assert shows_scores("v3") and not shows_scores("v2")
+    v3 = render_user_message("a\nb\nc", SCORED, None, None, "?", "fr", show_scores=True)
+    v2 = render_user_message("a\nb\nc", SCORED, None, None, "?", "fr", show_scores=False)
+    assert "ligne 3 (suspicion 0.70)" in v3 and "Lignes candidates: [3" in v3
+    assert "suspicion" not in v2
+
+
+def test_mentor_prompt_version_changes_what_the_llm_sees():
+    for version, expected in (("v3", True), ("v2", False)):
+        llm = FakeLLM(GOOD)
+        Mentor(llm, prompt_version=version).explain_with_meta("a\nb\nc", SCORED, DOCS, [], "fr")
+        assert ("suspicion" in llm.calls[0][-1]["content"]) is expected
+
+
+def test_meta_contains_raw_llm_output_before_filtering():
+    llm = FakeLLM(dict(GOOD, highlight_lines=[3, 99]))
+    reply, meta = Mentor(llm).explain_with_meta("a\nb\nc", SCORED, DOCS, [], "fr")
+    assert meta["raw"]["highlight_lines"] == [3, 99] and reply["highlight_lines"] == [3]
+    assert meta["violations"]["invalid_lines"] == 1
+
+
+def test_unknown_prompt_version_raises():
+    with pytest.raises(ValueError):
+        Mentor(FakeLLM(GOOD), prompt_version="v9")
+    with pytest.raises(ValueError):
+        system_prompt("v9", True, "fr")

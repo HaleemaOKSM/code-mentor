@@ -42,14 +42,16 @@ question + code + diagnostic (Chaimae) + alertes (Siham)
 | `mock.py` | Faux `retrieve`/`explain` à donner à Siham |
 | `demo.py` | Démo de bout en bout |
 | `evaluation/` | Métriques, expériences, graphiques (voir plus bas) |
-| `tests/` | 53 tests unitaires, sans réseau ni modèle |
+| `verify_examples.py` | Exécute les exemples des fiches pour prouver qu'ils sont exacts (26 contrôles) |
+| `tests/` | 103 tests (code + cohérence des données), sans réseau ni modèle |
 
 ## Lancer, dans l'ordre
 
 ```bash
 pip install -r rag/requirements.txt
 ollama pull llama3.2:3b                  # LLM local gratuit
-python -m pytest rag/tests -q            # 53 tests : doit tout passer
+python -m pytest rag/tests -q            # 103 tests : doit tout passer
+python -m rag.verify_examples            # 26/26 : les exemples des fiches sont exacts
 python -m rag.fetch_docs                 # (option) docs officielles -> corpus/web/
 python -m rag.ingest                     # construit l'index (1re fois : télécharge E5, ~120 Mo)
 python -m rag.evaluation.eval_retrieval  # graphiques fig1 à fig6 dans rag/results/
@@ -106,3 +108,13 @@ from rag.mentor import explain, build_query
 # findings = {"cls": <sortie de classify_defect>, "static": [{"line", "msg"}]}
 ```
 Siham peut utiliser `rag/mock.py` (mêmes signatures) tant que l'index ou Ollama ne sont pas prêts.
+
+## Comparer les versions du prompt (A/B)
+
+```powershell
+python -m rag.evaluation.eval_generation --prompt v2    # ancien prompt (sans scores de suspicion)
+python -m rag.evaluation.eval_generation --prompt v3    # nouveau prompt (défaut)
+python -m rag.evaluation.inspect_generation             # détail cas par cas : lignes brutes du LLM, invalides, sources
+```
+Attention : les scores du jeu d'évaluation sont synthétiques (cible 0.7, leurre 0.3). Le gain de v3
+mesure donc « le LLM sait lire un classement », pas la précision réelle de la détection de lignes.

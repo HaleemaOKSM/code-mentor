@@ -22,8 +22,8 @@ from functools import lru_cache
 
 from .config import settings
 from .llm import LLMClient, LLMError, OllamaClient
-from .prompts import (LABEL_HINTS, LLM_DOWN, NO_TEST_PROOF, SYSTEM_PROMPT_NO_RAG,
-                      SYSTEM_PROMPT_RAG)
+from .prompts import (DEFAULT_PROMPT_VERSION, LABEL_HINTS, LLM_DOWN, NO_TEST_PROOF,
+                      shows_scores, system_prompt)
 from .schemas import EMOTIONS, GESTURES, Findings, MentorReply, RetrievedDoc
 from .text_utils import normalize
 
@@ -41,6 +41,23 @@ def candidate_lines(findings: Findings) -> list[int]:
     for a in findings.get("static") or []:
         lines.add(int(a["line"]))
     return sorted(lines)
+
+
+def ranked_candidates(findings: Findings) -> list[tuple[int, float | None]]:
+    """Lignes candidates classées de la plus à la moins suspecte : [(ligne, score ou None)].
+
+    Les lignes avec score (modèle de Chaimae) passent d'abord, par score décroissant ; les
+    lignes signalées seulement par l'analyse statique (sans score) suivent, par numéro.
+    """
+    scores: dict[int, float | None] = {}
+    for s in (findings.get("cls") or {}).get("suspect_lines", []) or []:
+        line, score = int(s["line"]), float(s.get("score", 0.0))
+        scores[line] = max(score, scores.get(line) or 0.0)
+    for a in findings.get("static") or []:
+        scores.setdefault(int(a["line"]), None)
+    scored = sorted(((l, s) for l, s in scores.items() if s is not None), key=lambda x: (-x[1], x[0]))
+    unscored = sorted((l, None) for l, s in scores.items() if s is None)
+    return scored + unscored
 
 
 def build_query(question: str, findings: Findings, history: list[dict] | None = None) -> str:
@@ -67,15 +84,28 @@ def number_code(code: str) -> str:
 
 
 def render_user_message(code: str, findings: Findings, docs: list[RetrievedDoc] | None,
-                        test_report: dict | None, question: str, lang: str) -> str:
-    """Message utilisateur structuré. `docs=None` -> section documentation absente (ablation)."""
+                        test_report: dict | None, question: str, lang: str,
+                        show_scores: bool = False) -> str:
+    """Message utilisateur structuré. `docs=None` -> section documentation absente (ablation).
+
+    `show_scores=True` (prompt v3) classe les lignes candidates par suspicion et affiche les
+    scores ; sinon (v2) seule la liste de numéros est donnée, comme dans la première version.
+    """
     cls = findings.get("cls") or {}
     parts = [f"LANGUE: {lang}", "CODE:", number_code(code), "", "ANALYSE:"]
     if cls:
         parts.append(f"- Classe prédite: {cls.get('label')} (confiance {cls.get('confidence')}, "
                      f"abstain={cls.get('abstain', False)})")
-    cands = candidate_lines(findings)
-    parts.append(f"- Lignes candidates: {cands if cands else 'aucune'}")
+    if show_scores:
+        ranked = ranked_candidates(findings)
+        parts.append(f"- Lignes candidates: {[l for l, _ in ranked] if ranked else 'aucune'}")
+        if ranked:
+            detail = " ; ".join(f"ligne {l} (suspicion {s:.2f})" if s is not None
+                                else f"ligne {l} (alerte statique)" for l, s in ranked)
+            parts.append(f"- Détail, de la plus à la moins suspecte : {detail}")
+    else:
+        cands = candidate_lines(findings)
+        parts.append(f"- Lignes candidates: {cands if cands else 'aucune'}")
     for a in findings.get("static") or []:
         parts.append(f"- Alerte statique ligne {a['line']}: {a.get('msg', '')}")
 
@@ -201,9 +231,12 @@ def sanitize_reply(raw: dict, allowed_lines: set[int], allowed_sources: set[str]
 # 4. Le mentor
 # ===========================================================================
 class Mentor:
-    def __init__(self, llm: LLMClient, history_turns: int | None = None):
+    def __init__(self, llm: LLMClient, history_turns: int | None = None,
+                 prompt_version: str | None = None):
         self.llm = llm
         self.history_turns = settings.history_turns if history_turns is None else history_turns
+        self.prompt_version = prompt_version or DEFAULT_PROMPT_VERSION
+        system_prompt(self.prompt_version, True, "fr")   # échoue tout de suite si la version est inconnue
 
     def explain_with_meta(self, code: str, findings: Findings, docs: list[RetrievedDoc],
                           history: list[dict] | None = None, lang: str = "fr",
@@ -215,13 +248,14 @@ class Mentor:
         comparaison pour démontrer l'apport du RAG.
         """
         history = [m for m in (history or []) if m.get("role") in ("user", "assistant")]
-        system = (SYSTEM_PROMPT_RAG if use_docs else SYSTEM_PROMPT_NO_RAG).replace("<<LANG>>", lang)
+        system = system_prompt(self.prompt_version, use_docs, lang)
         used_docs = docs if use_docs else None
         messages = [{"role": "system", "content": system}]
         messages += [{"role": m["role"], "content": m["content"]}
                      for m in history[-2 * self.history_turns:]]
         messages.append({"role": "user", "content": render_user_message(
-            code, findings, used_docs, test_report, question, lang)})
+            code, findings, used_docs, test_report, question, lang,
+            show_scores=shows_scores(self.prompt_version))})
 
         tests_executed = bool(test_report and test_report.get("executed"))
         t0 = time.perf_counter()
@@ -244,6 +278,10 @@ class Mentor:
         reply, violations = sanitize_reply(raw, set(candidate_lines(findings)), allowed_sources,
                                            tests_executed=tests_executed, lang=lang)
         meta["violations"] = asdict(violations)
+        # Sortie BRUTE du LLM (avant filtrage) : indispensable pour comprendre POURQUOI une
+        # ligne ou une source a été rejetée, au lieu de ne voir que le résultat nettoyé.
+        meta["raw"] = {"highlight_lines": raw.get("highlight_lines"), "sources": raw.get("sources")}
+        meta["prompt_version"] = self.prompt_version
         return reply, meta
 
     def explain(self, *args, **kwargs) -> MentorReply:

@@ -4,6 +4,7 @@ Usage :
     ollama serve   (dans un autre terminal) puis  ollama pull llama3.2:3b
     python -m rag.evaluation.eval_generation                       # modèle réel
     python -m rag.evaluation.eval_generation --model qwen2.5-coder:7b --repeats 3
+    python -m rag.evaluation.eval_generation --prompt v2           # ancien prompt (comparaison A/B)
     python -m rag.evaluation.eval_generation --fake                # test du pipeline SANS LLM
 
 Protocole : chaque cas (code bogué + diagnostic) est traité DEUX fois, avec le même LLM
@@ -30,6 +31,7 @@ from pathlib import Path
 from ..config import settings
 from ..llm import FakeLLM, OllamaClient
 from ..mentor import Mentor, build_query
+from ..prompts import DEFAULT_PROMPT_VERSION, PROMPT_VERSIONS
 from . import plots
 from .common import build_eval_retriever, load_json, save_json
 from .metrics import bootstrap_ci, concept_coverage, groundedness, line_prf
@@ -78,6 +80,8 @@ def run_case(mentor: Mentor, retriever, case: dict, condition: str) -> dict:
             "speech_ok": float(not v["speech_cleaned"]) if v else 0.0,
             "lines_valid": float(v["invalid_lines"] == 0) if v else 0.0,
             "n_sources": len(reply["sources"]), "violations": v,
+            "raw_lines": (meta.get("raw") or {}).get("highlight_lines"),
+            "raw_sources": (meta.get("raw") or {}).get("sources"),
             "retrieved": [d["id"] for d in docs] if condition == "rag" else [],
             "reply": reply, "human_pedagogy_score_0_10": None}
 
@@ -94,6 +98,8 @@ def main() -> None:
     ap.add_argument("--model", default=settings.llm_model)
     ap.add_argument("--embedder", default=settings.embed_model)
     ap.add_argument("--repeats", type=int, default=1, help="répétitions avec des graines différentes")
+    ap.add_argument("--prompt", default=DEFAULT_PROMPT_VERSION, choices=PROMPT_VERSIONS,
+                    help="version du prompt système (v2 = ancien, v3 = scores de suspicion envoyés)")
     ap.add_argument("--fake", action="store_true", help="LLM factice : teste le pipeline, pas la qualité")
     ap.add_argument("--out", type=Path, default=settings.results_dir)
     args = ap.parse_args()
@@ -115,7 +121,7 @@ def main() -> None:
 
     rows: dict[str, list[dict]] = {c: [] for c in CONDITIONS}
     for rep in range(args.repeats):
-        mentor = Mentor(llm_factory(settings.llm_seed + rep))
+        mentor = Mentor(llm_factory(settings.llm_seed + rep), prompt_version=args.prompt)
         for case in cases:
             for cond in CONDITIONS:
                 r = run_case(mentor, retriever, case, cond)
@@ -133,7 +139,7 @@ def main() -> None:
     paired = {m: paired_difference(rows, m) for m in metrics}
 
     model_name = "factice" if args.fake else args.model
-    note = f"LLM : {model_name} · embedder : {args.embedder} · prompt {__import__('rag.prompts', fromlist=['x']).PROMPT_VERSION}{note_extra}"
+    note = f"LLM : {model_name} · embedder : {args.embedder} · prompt {args.prompt}{note_extra}"
     out = args.out
     save_json({"model": model_name, "summary": summary, "extras": extras, "paired_rag_minus_norag": paired,
                "cases": rows}, out / f"generation_results{tag}.json")
