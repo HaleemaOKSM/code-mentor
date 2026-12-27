@@ -55,5 +55,10 @@ class Settings:
     max_speech_chars: int = 400
     max_speech_sentences: int = 3
 
+    # ---- Garde-fou sur les lignes désignées (voir mentor.guard_lines) ------
+    line_guard: bool = _env("LINE_GUARD", "1") not in ("0", "false", "False")
+    line_margin: float = float(_env("LINE_MARGIN", "0.15"))        # écart de score toléré avec la ligne n°1
+    line_fallback_min: float = float(_env("LINE_FALLBACK_MIN", "0.5"))  # score mini pour désigner sans l'aide du LLM
+
 
 settings = Settings()

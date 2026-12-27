@@ -72,8 +72,10 @@ def run_case(mentor: Mentor, retriever, case: dict, condition: str) -> dict:
     text = f"{reply['speech']} {reply['display_md']}"
     evidence = case["code"] + (" " + " ".join(d["text"] for d in docs) if condition == "rag" else "")
     _, _, f1 = line_prf(reply["highlight_lines"], case["gold_lines"])
+    _, _, f1_llm = line_prf((v or {}).get("llm_lines", []), case["gold_lines"])   # AVANT garde-fou
     return {"id": case["id"], "condition": condition, "error": meta["error"], "latency_s": meta["latency_s"],
             "line_f1": f1 if v else 0.0,
+            "line_f1_llm": f1_llm if v else 0.0,
             "concept": concept_coverage(text, case["concepts"]) if v else 0.0,
             "grounded": groundedness(text, evidence) if v else 0.0,
             "format_ok": float(v["missing_keys"] == 0) if v else 0.0,
@@ -100,6 +102,8 @@ def main() -> None:
     ap.add_argument("--repeats", type=int, default=1, help="répétitions avec des graines différentes")
     ap.add_argument("--prompt", default=DEFAULT_PROMPT_VERSION, choices=PROMPT_VERSIONS,
                     help="version du prompt système (v2 = ancien, v3 = scores de suspicion envoyés)")
+    ap.add_argument("--guard", choices=("on", "off"), default="on",
+                    help="garde-fou de lignes (on : garde la ligne la plus suspecte ; off : sortie du LLM seule)")
     ap.add_argument("--fake", action="store_true", help="LLM factice : teste le pipeline, pas la qualité")
     ap.add_argument("--out", type=Path, default=settings.results_dir)
     args = ap.parse_args()
@@ -121,7 +125,8 @@ def main() -> None:
 
     rows: dict[str, list[dict]] = {c: [] for c in CONDITIONS}
     for rep in range(args.repeats):
-        mentor = Mentor(llm_factory(settings.llm_seed + rep), prompt_version=args.prompt)
+        mentor = Mentor(llm_factory(settings.llm_seed + rep), prompt_version=args.prompt,
+                         line_guard=(args.guard == "on"))
         for case in cases:
             for cond in CONDITIONS:
                 r = run_case(mentor, retriever, case, cond)
@@ -130,7 +135,7 @@ def main() -> None:
                 print(f"[{cond:6}] {r['id']:8} line_f1={r['line_f1']:.2f} concept={r['concept']:.2f} "
                       f"{'ERREUR LLM' if r['error'] else ''}")
 
-    metrics = list(METRIC_LABELS)
+    metrics = list(METRIC_LABELS) + ["line_f1_llm"]   # line_f1_llm : le LLM seul, sans garde-fou
     summary = {c: {m: bootstrap_ci([r[m] for r in rows[c]]) for m in metrics} for c in CONDITIONS}
     extras = {c: {"latency_s_mean": sum(r["latency_s"] for r in rows[c]) / len(rows[c]),
                   "llm_errors": sum(1 for r in rows[c] if r["error"]),
@@ -139,7 +144,7 @@ def main() -> None:
     paired = {m: paired_difference(rows, m) for m in metrics}
 
     model_name = "factice" if args.fake else args.model
-    note = f"LLM : {model_name} · embedder : {args.embedder} · prompt {args.prompt}{note_extra}"
+    note = f"LLM : {model_name} · embedder : {args.embedder} · prompt {args.prompt} · garde-fou lignes {args.guard}{note_extra}"
     out = args.out
     save_json({"model": model_name, "summary": summary, "extras": extras, "paired_rag_minus_norag": paired,
                "cases": rows}, out / f"generation_results{tag}.json")
@@ -150,6 +155,7 @@ def main() -> None:
         d = paired[m]
         print(f"{m:14} {summary['no_rag'][m][0]:10.2f} {summary['rag'][m][0]:10.2f} "
               f"{d[0]:+9.2f} [{d[1]:+.2f}, {d[2]:+.2f}]")
+    print("line_f1 = pipeline complet (après garde-fou) ; line_f1_llm = le LLM seul, avant garde-fou.")
     print(f"Citations produites avec RAG : {extras['rag']['cited_at_least_one_source']:.0%} · "
           f"latence moyenne : {extras['no_rag']['latency_s_mean']:.1f}s sans RAG, "
           f"{extras['rag']['latency_s_mean']:.1f}s avec RAG")

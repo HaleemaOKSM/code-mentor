@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import re
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 
 from .config import settings
@@ -137,6 +137,10 @@ class Violations:
     bad_emotion: bool = False
     speech_cleaned: bool = False
     unproven_test_claim: bool = False
+    # Actions du garde-fou de lignes (ne comptent PAS comme erreur du LLM) :
+    lines_narrowed: bool = False     # le LLM désignait plusieurs lignes, on a gardé la plus suspecte
+    lines_fallback: bool = False     # le LLM n'a désigné aucune ligne valide, on a pris le 1er suspect
+    llm_lines: list = field(default_factory=list)   # lignes valides du LLM AVANT le garde-fou
 
 
 # « tests passed / réussis / نجح » : détecté sur le texte normalisé (sans accents).
@@ -179,8 +183,37 @@ def clean_speech(text: str, max_chars: int, max_sentences: int) -> tuple[str, bo
     return t, t != original
 
 
+def guard_lines(lines: list[int], ranked: list[tuple[int, float | None]], *,
+                margin: float, fallback_min: float) -> tuple[list[int], bool, bool]:
+    """Garde-fou déterministe sur les lignes désignées : (lignes, rétrécies?, repli?).
+
+    Le petit LLM local désigne souvent la ligne fautive ET le leurre. Le classifieur a déjà
+    classé les lignes par suspicion : on s'appuie sur ce classement plutôt que sur le LLM.
+      - plusieurs lignes avec score -> on garde celles dont le score est à moins de `margin`
+        de la meilleure (donc plusieurs lignes seulement si elles sont vraiment à égalité) ;
+      - les lignes SANS score (analyse statique seule) ne sont jamais retirées ;
+      - aucune ligne valide -> repli sur la ligne n°1 si son score atteint `fallback_min`.
+    Sans aucun score (ranked vide de scores), la fonction ne change rien.
+    """
+    scores = {l: s for l, s in ranked if s is not None}
+    if not scores:
+        return lines, False, False
+    if not lines:
+        top_line, top_score = max(scores.items(), key=lambda x: (x[1], -x[0]))
+        return ([top_line], False, True) if top_score >= fallback_min else (lines, False, False)
+    scored = [l for l in lines if l in scores]
+    if len(scored) < 2:
+        return lines, False, False
+    best = max(scores[l] for l in scored)
+    keep = {l for l in scored if scores[l] >= best - margin}
+    kept = sorted(keep | {l for l in lines if l not in scores})
+    return kept, kept != lines, False
+
+
 def sanitize_reply(raw: dict, allowed_lines: set[int], allowed_sources: set[str], *,
-                   tests_executed: bool, lang: str = "fr") -> tuple[MentorReply, Violations]:
+                   tests_executed: bool, lang: str = "fr",
+                   ranked: list[tuple[int, float | None]] | None = None,
+                   guard: bool = False) -> tuple[MentorReply, Violations]:
     v = Violations(missing_keys=sum(1 for k in REQUIRED_KEYS if k not in raw))
 
     # -- lignes : on garde seulement celles qui sont candidates --------------
@@ -189,6 +222,10 @@ def sanitize_reply(raw: dict, allowed_lines: set[int], allowed_sources: set[str]
     parsed = [x for x in parsed if x is not None]
     lines = sorted({x for x in parsed if x in allowed_lines})
     v.invalid_lines = len(set(parsed) - set(lines))
+    v.llm_lines = list(lines)
+    if guard and ranked:
+        lines, v.lines_narrowed, v.lines_fallback = guard_lines(
+            lines, ranked, margin=settings.line_margin, fallback_min=settings.line_fallback_min)
 
     # -- sources : uniquement des ids réellement fournis ---------------------
     raw_sources = raw.get("sources") if isinstance(raw.get("sources"), list) else []
@@ -232,8 +269,9 @@ def sanitize_reply(raw: dict, allowed_lines: set[int], allowed_sources: set[str]
 # ===========================================================================
 class Mentor:
     def __init__(self, llm: LLMClient, history_turns: int | None = None,
-                 prompt_version: str | None = None):
+                 prompt_version: str | None = None, line_guard: bool | None = None):
         self.llm = llm
+        self.line_guard = settings.line_guard if line_guard is None else line_guard
         self.history_turns = settings.history_turns if history_turns is None else history_turns
         self.prompt_version = prompt_version or DEFAULT_PROMPT_VERSION
         system_prompt(self.prompt_version, True, "fr")   # échoue tout de suite si la version est inconnue
@@ -276,7 +314,8 @@ class Mentor:
 
         allowed_sources = {d["id"] for d in docs} if use_docs else set()
         reply, violations = sanitize_reply(raw, set(candidate_lines(findings)), allowed_sources,
-                                           tests_executed=tests_executed, lang=lang)
+                                           tests_executed=tests_executed, lang=lang,
+                                           ranked=ranked_candidates(findings), guard=self.line_guard)
         meta["violations"] = asdict(violations)
         # Sortie BRUTE du LLM (avant filtrage) : indispensable pour comprendre POURQUOI une
         # ligne ou une source a été rejetée, au lieu de ne voir que le résultat nettoyé.

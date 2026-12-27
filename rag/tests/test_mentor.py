@@ -164,3 +164,48 @@ def test_unknown_prompt_version_raises():
         Mentor(FakeLLM(GOOD), prompt_version="v9")
     with pytest.raises(ValueError):
         system_prompt("v9", True, "fr")
+
+
+# ------------------------------- garde-fou de lignes ------------------------------
+from rag.mentor import guard_lines  # noqa: E402
+
+RANKED = [(3, 0.7), (1, 0.3), (2, None)]
+
+
+def test_guard_drops_decoy_when_scores_differ_clearly():
+    assert guard_lines([1, 3], RANKED, margin=0.15, fallback_min=0.5) == ([3], True, False)
+
+
+def test_guard_keeps_lines_with_close_scores():
+    ranked = [(3, 0.7), (1, 0.65)]
+    assert guard_lines([1, 3], ranked, margin=0.15, fallback_min=0.5) == ([1, 3], False, False)
+
+
+def test_guard_never_removes_static_only_lines():
+    assert guard_lines([1, 2, 3], RANKED, margin=0.15, fallback_min=0.5) == ([2, 3], True, False)
+
+
+def test_guard_fallback_when_llm_gives_no_valid_line():
+    assert guard_lines([], RANKED, margin=0.15, fallback_min=0.5) == ([3], False, True)
+    assert guard_lines([], [(3, 0.4)], margin=0.15, fallback_min=0.5) == ([], False, False)
+
+
+def test_guard_is_noop_without_scores():
+    assert guard_lines([1, 2], [(1, None), (2, None)], margin=0.15, fallback_min=0.5) == ([1, 2], False, False)
+    assert guard_lines([], [], margin=0.15, fallback_min=0.5) == ([], False, False)
+
+
+def test_mentor_guard_on_off_and_llm_lines_logged():
+    both = dict(GOOD, highlight_lines=[1, 3])
+    r_on, meta_on = Mentor(FakeLLM(both), line_guard=True).explain_with_meta("a\nb\nc", SCORED, DOCS, [], "fr")
+    r_off, meta_off = Mentor(FakeLLM(both), line_guard=False).explain_with_meta("a\nb\nc", SCORED, DOCS, [], "fr")
+    assert r_on["highlight_lines"] == [3] and r_on["gesture"] == "point"
+    assert meta_on["violations"]["lines_narrowed"] and meta_on["violations"]["llm_lines"] == [1, 3]
+    assert r_off["highlight_lines"] == [1, 3] and not meta_off["violations"]["lines_narrowed"]
+
+
+def test_mentor_fallback_when_highlight_lines_missing():
+    raw = {k: v for k, v in GOOD.items() if k != "highlight_lines"}
+    reply, meta = Mentor(FakeLLM(raw), line_guard=True).explain_with_meta("a\nb\nc", SCORED, DOCS, [], "fr")
+    assert reply["highlight_lines"] == [3] and reply["gesture"] == "point"
+    assert meta["violations"]["lines_fallback"] and meta["violations"]["missing_keys"] == 1

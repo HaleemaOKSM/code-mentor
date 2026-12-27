@@ -3,9 +3,9 @@
   "summary": {
     "no_rag": {
       "line_f1": [
-        0.7222222222222221,
-        0.611111111111111,
-        0.8148148148148148
+        1.0,
+        1.0,
+        1.0
       ],
       "concept": [
         0.8333333333333333,
@@ -31,13 +31,18 @@
         1.0,
         1.0,
         1.0
+      ],
+      "line_f1_llm": [
+        0.7222222222222221,
+        0.611111111111111,
+        0.8148148148148148
       ]
     },
     "rag": {
       "line_f1": [
-        0.7222222222222222,
-        0.574074074074074,
-        0.8518518518518517
+        1.0,
+        1.0,
+        1.0
       ],
       "concept": [
         0.9259259259259258,
@@ -63,26 +68,31 @@
         1.0,
         1.0,
         1.0
+      ],
+      "line_f1_llm": [
+        0.7222222222222222,
+        0.574074074074074,
+        0.8518518518518517
       ]
     }
   },
   "extras": {
     "no_rag": {
-      "latency_s_mean": 29.014166666666668,
+      "latency_s_mean": 31.767611111111112,
       "llm_errors": 0,
       "cited_at_least_one_source": null
     },
     "rag": {
-      "latency_s_mean": 36.845333333333336,
+      "latency_s_mean": 40.11022222222223,
       "llm_errors": 0,
       "cited_at_least_one_source": 0.8888888888888888
     }
   },
   "paired_rag_minus_norag": {
     "line_f1": [
-      6.1679056923619804e-18,
-      -0.12962962962962965,
-      0.11111111111111113
+      0.0,
+      0.0,
+      0.0
     ],
     "concept": [
       0.09259259259259259,
@@ -108,6 +118,11 @@
       0.0,
       0.0,
       0.0
+    ],
+    "line_f1_llm": [
+      6.1679056923619804e-18,
+      -0.12962962962962965,
+      0.11111111111111113
     ]
   },
   "cases": {
@@ -116,8 +131,9 @@
         "id": "g01",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 31.279,
+        "latency_s": 46.662,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.24444444444444444,
         "format_ok": 1.0,
@@ -131,7 +147,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            3
+          ]
         },
         "raw_lines": [
           3
@@ -154,8 +175,9 @@
         "id": "g02",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 24.539,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 34.893,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.18518518518518517,
         "format_ok": 1.0,
@@ -169,7 +191,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            3
+          ]
         },
         "raw_lines": [
           3,
@@ -181,7 +209,6 @@
           "speech": "Vous obtenez une erreur d'IndexError ici car vous essayez d'accéder à l'élément à l'index n, mais la liste est limitée à n-1 éléments.",
           "display_md": "```python\ndef last_item(items):\n    n = len(items)\n    return items[n]\n```\nCette ligne est fautive car elle essaie d'accéder à l'élément à l'index n, mais la liste est limitée à n-1 éléments. La correction consiste à utiliser `return items[n-1]` pour obtenir le dernier élément de la liste.",
           "highlight_lines": [
-            1,
             3
           ],
           "gesture": "point",
@@ -194,8 +221,9 @@
         "id": "g03",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 21.147,
+        "latency_s": 32.383,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.21875,
         "format_ok": 1.0,
@@ -209,7 +237,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            3
+          ]
         },
         "raw_lines": [
           3
@@ -232,8 +265,9 @@
         "id": "g04",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 22.987,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 28.996,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.25,
         "format_ok": 1.0,
@@ -247,7 +281,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            4
+          ]
         },
         "raw_lines": [
           4,
@@ -259,7 +299,6 @@
           "speech": "Il semble que le problème réside dans l'opérateur utilisé pour additionner les prix. La fonction actuelle soustrait les prix, ce qui explique le résultat négatif.",
           "display_md": "```python\ndef total_price(prices):\n    total = 0\n    for p in prices:\n        total -= p\n    return total\n```\nLe problème est que le code utilise l'opérateur `-=` pour soustraire les prix, ce qui est incorrect. La correction consiste à utiliser l'opérateur `+=` pour ajouter les prix.\n```python\ndef total_price(prices):\n    total = 0\n    for p in prices:\n        total += p\n    return total\n```\n",
           "highlight_lines": [
-            1,
             4
           ],
           "gesture": "point",
@@ -272,8 +311,9 @@
         "id": "g05",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 23.448,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 27.798,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.25,
         "format_ok": 1.0,
@@ -287,7 +327,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           2,
@@ -299,7 +345,6 @@
           "speech": "Une note de 10 devrait être admise, mais ce code ne fonctionne pas correctement.",
           "display_md": "```python\ndef est_admis(note):\n    if note > 10:\n        return True\n    return False\n```\nCe code échoue parce qu'il vérifie si la note est supérieure à 10, mais il devrait vérifier si la note est inférieure ou égale à 10. La correction consiste à changer `note > 10` par `note <= 10`. Voici le code corrigé : \n```python\ndef est_admis(note):\n    if note <= 10:\n        return True\n    return False\n```\n",
           "highlight_lines": [
-            1,
             2
           ],
           "gesture": "point",
@@ -312,8 +357,9 @@
         "id": "g06",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 29.198,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 31.212,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.15789473684210525,
         "format_ok": 1.0,
@@ -327,7 +373,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           2,
@@ -339,7 +391,6 @@
           "speech": "Un individu qui a exactement 18 ans n'a pas le droit de voter car la condition de vote est que l'âge soit supérieur à 18 ans.",
           "display_md": "### Bug : Condition de vote incorrecte\n\nLe bug est que la condition de vote est `age > 18` mais il n'y a pas de contrôle pour garantir que l'âge est un nombre entier. Si l'âge est de 18,5, par exemple, la condition sera vraie mais cela n'est pas un cas valide.\n\n### Correction\n\n```python\ndef can_vote(age):\n    return age >= 18\n```\n\n### Raisonnement\n\nLa condition de vote doit être `age >= 18` pour garantir que l'âge est un nombre entier et pour inclure les personnes âgées de 18 ans.\n",
           "highlight_lines": [
-            1,
             2
           ],
           "gesture": "point",
@@ -352,8 +403,9 @@
         "id": "g07",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 28.305,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 33.46,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.17777777777777778,
         "format_ok": 1.0,
@@ -367,7 +419,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            3
+          ]
         },
         "raw_lines": [
           3,
@@ -379,7 +437,6 @@
           "speech": "Il semble que vous avez une erreur de type None dans votre code. Cela signifie que la variable 'u' est None et que vous essayez d'appeler une méthode sur elle. Il faut donc vérifier pourquoi 'u' est None et corriger la logique de votre code.",
           "display_md": "```python\ndef nom_majuscule(utilisateurs, uid):\n    u = utilisateurs.get(uid)\n    # Vérifiez pourquoi 'u' est None\n    # Si 'u' est None, vous devriez renvoyer une erreur ou une valeur par défaut\n    return u.upper()\n# Pour éviter l'AttributeError, vous pouvez ajouter une check pour None\ndef nom_majuscule(utilisateurs, uid):\n    u = utilisateurs.get(uid)\n    if u is None:\n        raise ValueError('Utilisateur non trouvé')  # ou renvoyer une valeur par défaut\n    return u.upper()\n```",
           "highlight_lines": [
-            1,
             3
           ],
           "gesture": "point",
@@ -392,8 +449,9 @@
         "id": "g08",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 25.068,
+        "latency_s": 29.825,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.23684210526315788,
         "format_ok": 1.0,
@@ -407,7 +465,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            5
+          ]
         },
         "raw_lines": [
           5
@@ -430,8 +493,9 @@
         "id": "g09",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 26.237,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 36.098,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.12195121951219512,
         "format_ok": 1.0,
@@ -445,7 +509,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           1,
@@ -457,8 +527,7 @@
           "speech": "C'est un bug car la fonction ajouter utilise une liste non locale par défaut, ce qui signifie que la liste est partagée entre les appels de la fonction. Cela peut entraîner des comportements inattendus et des erreurs.",
           "display_md": "```python\ndef ajouter(x, items=[]):\n    items.append(x)\n    return items\n```\nCette fonction utilise une liste non locale par défaut, ce qui signifie que la liste est partagée entre les appels de la fonction. Cela peut entraîner des comportements inattendus et des erreurs. Pour éviter cela, il faut utiliser une liste locale en définissant `items=None` comme premier argument.\n\n```python\ndef ajouter(x, items=None):\n    if items is None:\n        items = []\n    items.append(x)\n    return items\n```\nLa correction consiste à définir `items=None` comme premier argument, ce qui permet de créer une liste locale et éviter les problèmes de partage de liste.",
           "highlight_lines": [
-            1,
-            2
+            1
           ],
           "gesture": "point",
           "emotion": "concerned",
@@ -470,8 +539,9 @@
         "id": "g10",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 35.663,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 31.877,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 0.3333333333333333,
         "grounded": 0.13043478260869565,
         "format_ok": 1.0,
@@ -485,7 +555,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           1,
@@ -497,8 +573,7 @@
           "speech": "Les appels à la fonction addtag() partagent les mêmes tags car la fonction utilise une liste mutabilité par défaut.",
           "display_md": "```python\ndef add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n```\nCette fonction utilise une liste mutabilité par défaut, ce qui signifie que chaque fois qu'elle est appelée, elle crée une nouvelle liste et renvoie cette liste. Cela peut entraîner des problèmes si plusieurs appels partagent la même liste.\nPour éviter cela, il faudrait utiliser une liste immuable ou initialiser la liste avec une valeur par défaut, comme suit :\n```python\ndef add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n    tags.append(tag)\n    return tags\n```\nCette modification garantit que chaque appel à la fonction a sa propre liste de tags.",
           "highlight_lines": [
-            1,
-            2
+            1
           ],
           "gesture": "point",
           "emotion": "concerned",
@@ -510,8 +585,9 @@
         "id": "g11",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 22.443,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 23.226,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.2413793103448276,
         "format_ok": 1.0,
@@ -525,7 +601,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            4
+          ]
         },
         "raw_lines": [
           4,
@@ -537,7 +619,6 @@
           "speech": "Il semble que la fonction somme ne renvoie pas de valeur car elle n'a pas une instruction de retour explicitement définie. La fonction Python par défaut renvoie None si elle n'a pas d'expression à évaluer.",
           "display_md": "```python\ndef somme(liste):\n    total = 0\n    for x in liste:\n        total += x\n    return total\n```\nCette correction ajoute explicitement une instruction de retour, ce qui permet à la fonction de renvoyer la somme de la liste.",
           "highlight_lines": [
-            1,
             4
           ],
           "gesture": "point",
@@ -550,8 +631,9 @@
         "id": "g12",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 32.744,
+        "latency_s": 34.579,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.3235294117647059,
         "format_ok": 1.0,
@@ -565,7 +647,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            5
+          ]
         },
         "raw_lines": [
           5
@@ -588,8 +675,9 @@
         "id": "g13",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 37.798,
+        "latency_s": 37.72,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 0.5,
         "grounded": 0.10204081632653061,
         "format_ok": 1.0,
@@ -603,7 +691,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            2
+          ]
         },
         "raw_lines": [
           2
@@ -626,8 +719,9 @@
         "id": "g14",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 47.123,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 43.185,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.1206896551724138,
         "format_ok": 1.0,
@@ -641,7 +735,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           2,
@@ -653,7 +753,6 @@
           "speech": "Ceci retourne True pour tous les nombres, pourquoi?",
           "display_md": "### Analyse du code \n\nLe code en question définit une fonction `in_range` qui prend une valeur `x` en entrée et renvoie `True` si `x` est supérieur à 0 ou inférieur à 10. Cependant, cette condition est toujours vraie pour tous les nombres, car 0 est supérieur à 0 et 10 est inférieur à 10.\n\n### Corriger le bug \n\nPour corriger ce bug, nous devons modifier la condition pour qu'elle soit vraie uniquement si `x` est inférieur à 0 ou supérieur à 10. Nous pouvons le faire en utilisant l'opérateur `and` pour combiner les conditions. Voici la correction : \n\n```python\ndef in_range(x):\n    return x < 0 or x > 10\n```\n\n### Raisonnement \n\nLe raisonnement derrière cette correction est que nous voulons que la fonction `in_range` renvoie `True` uniquement si `x` est inférieur à 0 ou supérieur à 10. En utilisant l'opérateur `and`, nous pouvons combiner les conditions pour qu'elle soient vraies uniquement si les deux sont vraies. Cela nous permet de définir la plage de valeurs pour laquelle la fonction `in_range` devrait renvoyer `True`.",
           "highlight_lines": [
-            1,
             2
           ],
           "gesture": "point",
@@ -666,8 +765,9 @@
         "id": "g15",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 36.481,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 33.761,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 0.5,
         "grounded": 0.225,
         "format_ok": 1.0,
@@ -681,7 +781,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            5
+          ]
         },
         "raw_lines": [
           5,
@@ -693,7 +799,6 @@
           "speech": "Votre fonction contient une erreur de retour. La fonction return est utilisée pour quitter la fonction, mais dans ce cas, vous utilisez return False après avoir vérifié si l'élément est dans la liste. Cela signifie que la fonction renverra toujours False, même si l'élément est dans la liste.",
           "display_md": "```python\ndef contient(liste, x):\n    for e in liste:\n        if e == x:\n            return True\n        return False\n```\nCette fonction est fautive car elle ne vérifie pas correctement si l'élément est dans la liste. La correction consiste à supprimer la ligne `return False` après avoir vérifié si l'élément est dans la liste.\n```python\ndef contient(liste, x):\n    for e in liste:\n        if e == x:\n            return True\n    return False\n```\nCette correction garantit que la fonction renverra `True` si l'élément est dans la liste et `False` sinon.",
           "highlight_lines": [
-            1,
             5
           ],
           "gesture": "point",
@@ -706,8 +811,9 @@
         "id": "g16",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 24.659,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 21.474,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 0.0,
         "grounded": 0.14285714285714285,
         "format_ok": 1.0,
@@ -721,7 +827,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           1,
@@ -733,8 +845,7 @@
           "speech": "Le registre stocke les noms anciens entre les appels car il utilise une valeur par défaut pour la clé de registre.",
           "display_md": "```python\ndef register(name, registry={}):\n    registry[name] = True\n    return registry\n```\nCe comportement est préférable car il permet de stocker les noms anciens sans avoir à passer explicitement le registre comme argument chaque fois que l'on appelle la fonction. Cependant, cela peut également entraîner des problèmes de sécurité si le registre n'est pas nettoyé régulièrement.",
           "highlight_lines": [
-            1,
-            2
+            1
           ],
           "gesture": "point",
           "emotion": "concerned",
@@ -746,8 +857,9 @@
         "id": "g17",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 38.567,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 32.543,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.14634146341463414,
         "format_ok": 1.0,
@@ -761,7 +873,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            3
+          ]
         },
         "raw_lines": [
           3,
@@ -773,7 +891,6 @@
           "speech": "Le problème réside dans le fait que le programme continue à incrémenter la variable i jusqu'à ce qu'elle soit supérieure à n, mais il ne vérifie pas si i a atteint la valeur de n. Cela signifie que si n est impair, i ne sera jamais égal à n.",
           "display_md": "```python\ndef compter(n):\n    i = 0\n    while i <= n:\n        i += 1\n    return i\n\n# Le problème réside dans le fait que le programme continue à incrémenter la variable i jusqu'à ce qu'elle soit supérieure à n, mais il ne vérifie pas si i a atteint la valeur de n.\n# Cela signifie que si n est impair, i ne sera jamais égal à n.\n\n# Correction\ndef compter(n):\n    i = 0\n    while i < n:\n        i += 1\n    return i\n\n# La correction consiste à changer l'inégalité dans la boucle pour une inégalité strictement inférieure, ce qui garantit que i atteigne la valeur de n exactement.\n",
           "highlight_lines": [
-            1,
             3
           ],
           "gesture": "point",
@@ -786,8 +903,9 @@
         "id": "g18",
         "condition": "no_rag",
         "error": null,
-        "latency_s": 14.569,
-        "line_f1": 0.0,
+        "latency_s": 12.125,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.0,
         "concept": 0.6666666666666666,
         "grounded": 0.24,
         "format_ok": 0.0,
@@ -801,7 +919,10 @@
           "bad_gesture": true,
           "bad_emotion": true,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": true,
+          "llm_lines": []
         },
         "raw_lines": null,
         "raw_sources": null,
@@ -809,8 +930,10 @@
         "reply": {
           "speech": "Le bug se produit parce que la fonction getport n'effectue pas de vérification pour voir si la clé 'port' est présente dans le dictionnaire config. Cela peut entraîner une erreur KeyError si la clé n'est pas présente.",
           "display_md": "```python\ndef get_port(config):\n    return int(config.get(",
-          "highlight_lines": [],
-          "gesture": "explain",
+          "highlight_lines": [
+            2
+          ],
+          "gesture": "point",
           "emotion": "neutral",
           "sources": []
         },
@@ -822,8 +945,9 @@
         "id": "g01",
         "condition": "rag",
         "error": null,
-        "latency_s": 31.356,
+        "latency_s": 49.141,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.4146341463414634,
         "format_ok": 1.0,
@@ -837,7 +961,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            3
+          ]
         },
         "raw_lines": [
           3
@@ -869,8 +998,9 @@
         "id": "g02",
         "condition": "rag",
         "error": null,
-        "latency_s": 42.979,
+        "latency_s": 59.172,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.4883720930232558,
         "format_ok": 1.0,
@@ -884,7 +1014,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            3
+          ]
         },
         "raw_lines": [
           3
@@ -916,8 +1051,9 @@
         "id": "g03",
         "condition": "rag",
         "error": null,
-        "latency_s": 23.559,
+        "latency_s": 33.307,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.3333333333333333,
         "format_ok": 1.0,
@@ -931,7 +1067,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            3
+          ]
         },
         "raw_lines": [
           3
@@ -963,8 +1104,9 @@
         "id": "g04",
         "condition": "rag",
         "error": null,
-        "latency_s": 32.925,
+        "latency_s": 37.814,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.2857142857142857,
         "format_ok": 1.0,
@@ -978,7 +1120,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            4
+          ]
         },
         "raw_lines": [
           4
@@ -1012,8 +1159,9 @@
         "id": "g05",
         "condition": "rag",
         "error": null,
-        "latency_s": 28.047,
+        "latency_s": 36.67,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.5806451612903226,
         "format_ok": 1.0,
@@ -1027,7 +1175,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            2
+          ]
         },
         "raw_lines": [
           2
@@ -1059,8 +1212,9 @@
         "id": "g06",
         "condition": "rag",
         "error": null,
-        "latency_s": 26.564,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 32.012,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.3142857142857143,
         "format_ok": 1.0,
@@ -1074,7 +1228,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           2,
@@ -1093,7 +1253,6 @@
           "speech": "Un personnage âgé de 18 ans ne peut pas voter car la fonction compare l&39;âge à 18$, mais pas à 18$ inclus. Cela signifie que si l&39;âge est exactement 18$, la fonction retourne False, ce qui est incorrect.",
           "display_md": "### Problème\n`return age > 18` est incorrect car il ne prend pas en compte la valeur limite 18$. La fonction doit retourner `return age >= 18` pour inclure la valeur limite.\n\n### Correction\n```python\ndef can_vote(age):\n    return age >= 18\n```\n",
           "highlight_lines": [
-            1,
             2
           ],
           "gesture": "point",
@@ -1108,8 +1267,9 @@
         "id": "g07",
         "condition": "rag",
         "error": null,
-        "latency_s": 24.824,
+        "latency_s": 32.897,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.5454545454545454,
         "format_ok": 1.0,
@@ -1123,7 +1283,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            3
+          ]
         },
         "raw_lines": [
           3
@@ -1155,8 +1320,9 @@
         "id": "g08",
         "condition": "rag",
         "error": null,
-        "latency_s": 36.271,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 46.11,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.45,
         "format_ok": 1.0,
@@ -1170,7 +1336,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            5
+          ]
         },
         "raw_lines": [
           5,
@@ -1189,7 +1361,6 @@
           "speech": "Si la fonction firstdigit ne trouve pas de chiffre dans la chaîne, elle retourne None. Lorsque vous essayez de récupérer le premier chiffre avec m.group(0), vous essayez de récupérer une valeur de None, ce qui cause l'erreur.",
           "display_md": "### Problème\nSi la fonction `first_digit` ne trouve pas de chiffre dans la chaîne, elle retourne `None`. Lorsque vous essayez de récupérer le premier chiffre avec `m.group(0)`, vous essayez de récupérer une valeur de `None`, ce qui cause l'erreur.\n\n### Correction\nPour éviter cela, vous pouvez vérifier si la valeur de `m` est `None` avant de l'utiliser. Voici la correction:\n```python\ndef first_digit(text):\n    m = re.search(r'\\d', text)\n    if m is not None:\n        return m.group(0)\n    else:\n        return None\n```\n",
           "highlight_lines": [
-            1,
             5
           ],
           "gesture": "point",
@@ -1204,8 +1375,9 @@
         "id": "g09",
         "condition": "rag",
         "error": null,
-        "latency_s": 42.909,
-        "line_f1": 0.0,
+        "latency_s": 47.423,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.0,
         "concept": 1.0,
         "grounded": 0.37254901960784315,
         "format_ok": 0.0,
@@ -1219,7 +1391,10 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": true,
+          "llm_lines": []
         },
         "raw_lines": null,
         "raw_sources": [
@@ -1234,8 +1409,10 @@
         "reply": {
           "speech": "La liste est mutable par défaut, ce qui signifie qu'elle garde les anciennes valeurs entre les appels.",
           "display_md": "### Problème\nLa fonction `ajouter` utilise une liste par défaut qui est partagée entre tous les appels sans argument. Cela signifie que chaque fois que vous appelez `ajouter` sans argument, vous ajoutez la valeur à la liste existante, qui contient déjà les valeurs des appels précédents. Par exemple, si vous appelez `ajouter(1)` et puis `ajouter(2)`, la liste devient `[1, 2]` et non `[1, 2, 1, 2]`. Pour éviter cela, il faut spécifier une liste vide comme argument par défaut, comme suit : `def ajouter(x, items=None): items = items or [] items.append(x) return items`. Cela garantit que chaque appel a sa propre liste et que les valeurs ne sont pas partagées.\n\n### Correction\n```python\ndef ajouter(x, items=None): items = items or [] items.append(x) return items\n```\n",
-          "highlight_lines": [],
-          "gesture": "explain",
+          "highlight_lines": [
+            1
+          ],
+          "gesture": "point",
           "emotion": "concerned",
           "sources": [
             "mutable_default#0"
@@ -1247,8 +1424,9 @@
         "id": "g10",
         "condition": "rag",
         "error": null,
-        "latency_s": 48.611,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 45.922,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 0.3333333333333333,
         "grounded": 0.3829787234042553,
         "format_ok": 1.0,
@@ -1262,7 +1440,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           1,
@@ -1281,8 +1465,7 @@
           "speech": "Les appels de la fonction addtag partagent les mêmes tags car les arguments par défaut sont évalués une seule fois à la définition de la fonction, pas à chaque appel.",
           "display_md": "### Problème\n`tags` est défini comme une liste par défaut, mais il est mutable. Lorsque vous appelez la fonction sans arguments supplémentaires, vous modifiez la liste de tags partagée.\n\n### Correction\nPour éviter cela, vous pouvez définir `tags` comme un tuple par défaut, comme suit:\n```python\ndef add_tag(tag, tags=()):\n    tags = tags + (tag,)\n    return tags\n```\nCette correction utilise un tuple par défaut, qui est immuable et ne peut pas être modifié par les appels de la fonction.\n\n### Exemple de correction\n```python\ntags = []\ntags = add_tag('tag1', tags)\ntags = add_tag('tag2', tags)\nprint(tags)  # ['tag1', 'tag2']\n```\n",
           "highlight_lines": [
-            1,
-            2
+            1
           ],
           "gesture": "point",
           "emotion": "concerned",
@@ -1296,8 +1479,9 @@
         "id": "g11",
         "condition": "rag",
         "error": null,
-        "latency_s": 41.708,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 40.766,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.55,
         "format_ok": 1.0,
@@ -1311,7 +1495,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            4
+          ]
         },
         "raw_lines": [
           4,
@@ -1332,7 +1522,6 @@
           "speech": "La fonction renvoie None parce que la boucle termine dès la première itération, ce qui signifie que le return est placé trop tôt.",
           "display_md": "> La fonction `somme` est conçue pour calculer la somme d'une liste. Cependant, la boucle termine dès la première itération, ce qui signifie que le return est placé trop tôt.\n\n`range(n + 1)` dépasse le dernier indice de la liste, ce qui donne une valeur incorrecte.\n\nPour résoudre ce problème, nous devons ajouter un return après la boucle pour garantir que la fonction renvoie le résultat final.\n\n```python\ndef somme(liste):\n    total = 0\n    for x in liste:\n        total += x\n    return total\n```",
           "highlight_lines": [
-            1,
             4
           ],
           "gesture": "point",
@@ -1349,8 +1538,9 @@
         "id": "g12",
         "condition": "rag",
         "error": null,
-        "latency_s": 37.573,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 54.447,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.37142857142857144,
         "format_ok": 1.0,
@@ -1364,7 +1554,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            5
+          ]
         },
         "raw_lines": [
           5,
@@ -1385,7 +1581,6 @@
           "speech": "La fonction ne vérifie que le premier nombre de la liste. Il faut ajouter une condition pour vérifier si la liste est vide avant de commencer.",
           "display_md": "### Problème\nLa fonction `first_even` ne vérifie que le premier nombre de la liste. Pour résoudre ce problème, nous devons ajouter une condition pour vérifier si la liste est vide avant de commencer. Cela peut être fait en ajoutant une condition `if not nums:` avant le `for`.\n\n### Correction\n```python\ndef first_even(nums):\n    if not nums:\n        return None\n    for n in nums:\n        if n % 2 == 0:\n            return n\n    return None\n```\n",
           "highlight_lines": [
-            1,
             5
           ],
           "gesture": "point",
@@ -1402,8 +1597,9 @@
         "id": "g13",
         "condition": "rag",
         "error": null,
-        "latency_s": 36.797,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 28.454,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.36363636363636365,
         "format_ok": 1.0,
@@ -1417,7 +1613,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           2,
@@ -1436,7 +1638,6 @@
           "speech": "Le problème est que vous divisez le total par le parpage sans prendre en compte le reste. Cela peut donner un résultat flottant.",
           "display_md": "### Problème\n`return total / par_page` peut donner un résultat flottant si `total` n&#39;est pas un multiple parfait de `par_page`. Pour obtenir un nombre entier de pages, nous devons utiliser la fonction `//` pour effectuer une division entière.\n\n`return total // par_page` est la correction correcte.\n\n```python\ndef nb_pages(total, par_page):\n    return total // par_page\n```",
           "highlight_lines": [
-            1,
             2
           ],
           "gesture": "point",
@@ -1451,8 +1652,9 @@
         "id": "g14",
         "condition": "rag",
         "error": null,
-        "latency_s": 36.537,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 32.529,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.5,
         "format_ok": 1.0,
@@ -1466,7 +1668,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": true,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           2,
@@ -1485,7 +1693,6 @@
           "speech": "La fonction inrange vérifie si un nombre est supérieur à 0 ou inférieur à 10. Cependant, cela ne vérifie pas correctement la limite supérieure.",
           "display_md": "### Problème\nLa fonction `in_range` vérifie si un nombre est supérieur à 0 ou inférieur à 10, mais cela ne vérifie pas correctement la limite supérieure. La bonne condition devrait être `x <= 10`.\n\n`def in_range(x):\n    return x > 0 or x <= 10\n\n# Exemple de correction\ndef in_range(x):\n    return x >= 0 and x <= 10",
           "highlight_lines": [
-            1,
             2
           ],
           "gesture": "point",
@@ -1498,8 +1705,9 @@
         "id": "g15",
         "condition": "rag",
         "error": null,
-        "latency_s": 53.137,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 46.604,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 1.0,
         "grounded": 0.5,
         "format_ok": 1.0,
@@ -1513,7 +1721,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            5
+          ]
         },
         "raw_lines": [
           5,
@@ -1532,7 +1746,6 @@
           "speech": "La fonction contient une erreur de retour. La fonction renvoie False dès la première itération de la boucle, ce qui est incorrect. La fonction devrait continuer à vérifier les éléments de la liste jusqu'à ce qu'elle trouve l'élément recherché ou qu'elle atteigne la fin de la liste.",
           "display_md": "### Problème\nLa fonction `contient` renvoie `False` dès la première itération de la boucle, ce qui est incorrect. La fonction devrait continuer à vérifier les éléments de la liste jusqu'à ce qu'elle trouve l'élément recherché ou qu'elle atteigne la fin de la liste.\n\n`def contient(liste, x):\n    for e in liste:\n        if e == x:\n            return True\n        return False\n`\n\nPour corriger cela, on peut modifier la fonction pour continuer à vérifier les éléments de la liste jusqu'à ce qu'elle trouve l'élément recherché ou qu'elle atteigne la fin de la liste. On peut utiliser un `return` après le `for` pour faire cela.\n\n`def contient(liste, x):\n    for e in liste:\n        if e == x:\n            return True\n    return False\n`",
           "highlight_lines": [
-            1,
             5
           ],
           "gesture": "point",
@@ -1547,8 +1760,9 @@
         "id": "g16",
         "condition": "rag",
         "error": null,
-        "latency_s": 46.717,
-        "line_f1": 0.6666666666666666,
+        "latency_s": 40.118,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.6666666666666666,
         "concept": 0.3333333333333333,
         "grounded": 0.43902439024390244,
         "format_ok": 1.0,
@@ -1562,7 +1776,13 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": true,
+          "lines_fallback": false,
+          "llm_lines": [
+            1,
+            2
+          ]
         },
         "raw_lines": [
           1,
@@ -1581,8 +1801,7 @@
           "speech": "Le registre utilise une liste par défaut qui est partagée entre les appels de la fonction. Cela signifie que les valeurs des appels précédents sont conservées dans la liste.",
           "display_md": "### Problème\nLe registre utilise une liste par défaut qui est partagée entre les appels de la fonction. Cela signifie que les valeurs des appels précédents sont conservées dans la liste.\n\n`def register(name, registry={}):\n    registry[name] = True\n    return registry\n\nCe problème se produit parce que la valeur par défaut de l'argument `registry` est un dictionnaire vide `{}`, qui est une liste par défaut. Lorsque la fonction est appelée pour la première fois, la liste par défaut est créée et stockée dans la variable `registry`. Lorsque la fonction est appelée à nouveau, la liste par défaut est utilisée et les valeurs des appels précédents sont conservées.\n\nPour résoudre ce problème, il faut utiliser une valeur par défaut non mutable, comme une liste vide `[]` ou un dictionnaire vide `{}`.",
           "highlight_lines": [
-            1,
-            2
+            1
           ],
           "gesture": "point",
           "emotion": "concerned",
@@ -1596,8 +1815,9 @@
         "id": "g17",
         "condition": "rag",
         "error": null,
-        "latency_s": 36.158,
+        "latency_s": 28.952,
         "line_f1": 1.0,
+        "line_f1_llm": 1.0,
         "concept": 1.0,
         "grounded": 0.4583333333333333,
         "format_ok": 1.0,
@@ -1611,7 +1831,12 @@
           "bad_gesture": false,
           "bad_emotion": false,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": false,
+          "llm_lines": [
+            3
+          ]
         },
         "raw_lines": [
           3
@@ -1643,8 +1868,9 @@
         "id": "g18",
         "condition": "rag",
         "error": null,
-        "latency_s": 36.544,
-        "line_f1": 0.0,
+        "latency_s": 29.646,
+        "line_f1": 1.0,
+        "line_f1_llm": 0.0,
         "concept": 1.0,
         "grounded": 0.35714285714285715,
         "format_ok": 0.0,
@@ -1658,7 +1884,10 @@
           "bad_gesture": true,
           "bad_emotion": true,
           "speech_cleaned": false,
-          "unproven_test_claim": false
+          "unproven_test_claim": false,
+          "lines_narrowed": false,
+          "lines_fallback": true,
+          "llm_lines": []
         },
         "raw_lines": null,
         "raw_sources": null,
@@ -1671,8 +1900,10 @@
         "reply": {
           "speech": "Regarde la ligne 2. La fonction get() peut renvoyer None si la clé 'port' n'est pas présente dans le dictionnaire config.",
           "display_md": "### Problème\n`config.get('port')` peut renvoyer `None` si la clé 'port' n'est pas présente dans le dictionnaire `config`. La fonction `get()` ne vérifie pas si la clé est présente avant de la retourner. Cela peut entraîner une erreur `AttributeError: 'NoneType' object has no attribute ...` si on essaie de récupérer une valeur à partir de `None`.\n\nLa correction consiste à vérifier si la clé est présente avant de la retourner:\n```python\ndef get_port(config):\n    port = config.get('port')\n    if port is None:\n        raise ValueError('La clé ",
-          "highlight_lines": [],
-          "gesture": "explain",
+          "highlight_lines": [
+            2
+          ],
+          "gesture": "point",
           "emotion": "neutral",
           "sources": []
         },

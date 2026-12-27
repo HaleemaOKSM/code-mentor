@@ -43,14 +43,14 @@ question + code + diagnostic (Chaimae) + alertes (Siham)
 | `demo.py` | Démo de bout en bout |
 | `evaluation/` | Métriques, expériences, graphiques (voir plus bas) |
 | `verify_examples.py` | Exécute les exemples des fiches pour prouver qu'ils sont exacts (26 contrôles) |
-| `tests/` | 103 tests (code + cohérence des données), sans réseau ni modèle |
+| `tests/` | 110 tests (code + cohérence des données), sans réseau ni modèle |
 
 ## Lancer, dans l'ordre
 
 ```bash
 pip install -r rag/requirements.txt
 ollama pull llama3.2:3b                  # LLM local gratuit
-python -m pytest rag/tests -q            # 103 tests : doit tout passer
+python -m pytest rag/tests -q            # 110 tests : doit tout passer
 python -m rag.verify_examples            # 26/26 : les exemples des fiches sont exacts
 python -m rag.fetch_docs                 # (option) docs officielles -> corpus/web/
 python -m rag.ingest                     # construit l'index (1re fois : télécharge E5, ~120 Mo)
@@ -118,3 +118,17 @@ python -m rag.evaluation.inspect_generation             # détail cas par cas : 
 ```
 Attention : les scores du jeu d'évaluation sont synthétiques (cible 0.7, leurre 0.3). Le gain de v3
 mesure donc « le LLM sait lire un classement », pas la précision réelle de la détection de lignes.
+
+## Garde-fou sur les lignes désignées (v5)
+
+Le LLM local (3b) désigne souvent la ligne fautive ET le leurre, ou oublie `highlight_lines`.
+`mentor.guard_lines` s'appuie sur le classement du classifieur :
+- plusieurs lignes avec score -> on garde celles à moins de `RAG_LINE_MARGIN` (0.15) de la meilleure ;
+- les lignes sans score (analyse statique seule) ne sont jamais retirées ;
+- aucune ligne valide -> repli sur le 1er suspect si son score >= `RAG_LINE_FALLBACK_MIN` (0.5) ;
+- désactivable : `RAG_LINE_GUARD=0` ou `--guard off` dans `eval_generation`.
+
+`eval_generation` rapporte deux métriques : `line_f1_llm` (le LLM seul) et `line_f1` (pipeline complet).
+Comme les scores d'évaluation sont synthétiques (cible 0.7, leurre 0.3), `line_f1` avec garde-fou est
+quasi parfait PAR CONSTRUCTION : à présenter comme une protection d'ingénierie, pas comme une précision
+du modèle. La précision réelle se mesure avec les sorties réelles de Chaimae.
