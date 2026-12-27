@@ -1,0 +1,15 @@
+# Backend
+fastapi
+uvicorn
+pydantic
+pytest
+ruff
+httpx
+websockets
+
+# Modules de l'équipe (nécessaires en mode réel)
+numpy
+scikit-learn          # Chaimae : baseline.joblib
+joblib                # Chaimae : chargement du modèle
+requests              # Latifa : client Ollama
+sentence-transformers # Latifa : RAG dense E5 (lourd, installe torch)
