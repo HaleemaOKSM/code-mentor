@@ -12,11 +12,7 @@ import services  # noqa: E402
 from config import settings  # noqa: E402
 from tools import sandbox, static  # noqa: E402
 
-SAMPLE = ("def somme(n):\n"
-          "    total = 0\n"
-          "    for i in range(n + 1):\n"
-          "        total += i\n"
-          "    return total\n")
+SAMPLE = ('def somme(n):\n    """Somme des entiers de 0 à n inclus. Exemple : somme(3) renvoie 6."""\n    return sum(range(n))\n')
 QUESTION = "pourquoi le résultat est faux ?"
 
 
@@ -59,7 +55,7 @@ def main():
     tests = step("LLM      génération de tests", lambda: services.generate_tests(SAMPLE, cls or {}, "fr"))
     if tests:
         print("   tests générés :\n" + "\n".join("     " + l for l in tests.splitlines()))
-        rep = step("Sandbox  pytest", lambda: sandbox.run_pytest(SAMPLE, tests))
+        rep = step("Sandbox  pytest", lambda: sandbox.run_pytest(SAMPLE, tests, settings.sandbox_timeout_s))
         if rep:
             print(f"   executed={rep['executed']} passed={rep['passed']} failed={rep['failed']}")
 

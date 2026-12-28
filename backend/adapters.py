@@ -91,9 +91,24 @@ def explain(code, findings, docs, history, lang, test_report, question) -> dict:
 
 @lru_cache(maxsize=1)
 def llm_client():
+    """Client de l'explication (même modèle que Latifa a évalué : LLM_MODEL)."""
     _ensure_on_path(ROOT_DIR)
     from rag.llm import OllamaClient   # client Ollama de Latifa
     return OllamaClient()
+
+
+@lru_cache(maxsize=1)
+def tests_llm_client():
+    """Client de génération de tests et de correctifs (TESTS_LLM_MODEL, sinon le même modèle)."""
+    _ensure_on_path(ROOT_DIR)
+    from rag.llm import OllamaClient
+    return OllamaClient(model=settings.tests_model or None)
+
+
+def llm_model_name() -> str:
+    _ensure_on_path(ROOT_DIR)
+    from rag.config import settings as rag_settings
+    return rag_settings.llm_model
 
 
 def rag_index_built() -> bool:

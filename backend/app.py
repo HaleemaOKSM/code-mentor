@@ -55,6 +55,9 @@ def root():
 def health():
     llm = {"mode": _mode(settings.mock_llm)}
     if not settings.mock_llm:
+        llm["explication"] = adapters.llm_model_name()
+        llm["tests"] = settings.tests_model or llm["explication"]
+    if not settings.mock_llm:
         try:
             llm["ollama"] = bool(adapters.llm_client().health())
         except Exception as e:

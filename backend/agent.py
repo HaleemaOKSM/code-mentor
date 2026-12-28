@@ -8,6 +8,7 @@ elle est signalée (tool_result avec `error`) et le flux continue quand c'est po
 Règle : le verdict final est calculé par code à partir des rapports réels, jamais par le LLM.
 """
 import asyncio
+import re
 
 from config import settings
 from events import (fix, fix_skipped, make_test_report, message, reply, reply_error,
@@ -19,6 +20,13 @@ import services
 
 MAX_ALERTS = 10
 MAX_HISTORY = 20
+
+# Métadonnées qu'un petit LLM recopie parfois dans display_md (gesture: point, sources: ...).
+META_LINE = re.compile(r"^\s*(gesture|emotion|sources|highlight_lines)\s*:.*$", re.I | re.M)
+
+
+def strip_meta(display_md: str) -> str:
+    return META_LINE.sub("", display_md or "").strip()
 
 
 async def call(fn, *args):
@@ -49,6 +57,33 @@ def verdict(before: dict, after: dict) -> dict:
         out = reply("Je n'ai pas pu vérifier la correction.",
                     "L'exécution des tests n'a pas abouti.", [], "think", "concerned", [])
     return guard_claims(out, after)
+
+
+async def generate_and_run(code: str, cls: dict, lang: str, question: str):
+    """Génère les tests, les exécute sur le code de l'élève, et renvoie (tests, rapport).
+
+    Si Chaimae signale un défaut mais que les tests passent tous, les tests ne détectent pas
+    le bug : on tente une génération de plus, et on ne garde que des tests qui échouent.
+    """
+    async def attempt():
+        try:
+            return await call(services.generate_tests, code, cls, lang, question), None
+        except Exception as e:
+            return None, f"{type(e).__name__}: {e}"
+
+    tests, gen_error = await attempt()
+    if tests is None:
+        return None, {"executed": False, "passed": 0, "failed": 0, "exit_code": None, "sha256": "",
+                      "log": f"Aucun test valide généré. {gen_error or ''}".strip()}
+
+    before = await call(sandbox.run_pytest, code, tests, settings.sandbox_timeout_s)
+    if before["executed"] and before["failed"] == 0 and cls.get("label") != "correct":
+        retry, _ = await attempt()
+        if retry and retry != tests:
+            rep2 = await call(sandbox.run_pytest, code, retry, settings.sandbox_timeout_s)
+            if rep2["executed"] and rep2["failed"] > 0:
+                return retry, rep2
+    return tests, before
 
 
 async def run_session(code: str, question: str, lang: str, emit, history: list[dict] | None = None):
@@ -83,16 +118,7 @@ async def run_session(code: str, question: str, lang: str, emit, history: list[d
 
     # 4. Tests générés (LLM) puis exécution de la base dans la sandbox
     await emit(status("thinking", "tests"))
-    gen_error = None
-    try:
-        tests = await call(services.generate_tests, code, cls, lang)
-    except Exception as e:
-        tests, gen_error = None, f"{type(e).__name__}: {e}"
-    if tests is None:
-        before = {"executed": False, "passed": 0, "failed": 0, "exit_code": None, "sha256": "",
-                  "log": f"Aucun test valide généré. {gen_error or ''}".strip()}
-    else:
-        before = await call(sandbox.run_pytest, code, tests, settings.sandbox_timeout_s)
+    tests, before = await generate_and_run(code, cls, lang, question)
     await emit(make_test_report(before))
 
     # 5. Explication (Latifa), avec le rapport réel des tests
@@ -102,6 +128,7 @@ async def run_session(code: str, question: str, lang: str, emit, history: list[d
     except Exception as e:
         out = reply("Je n'arrive pas à formuler l'explication pour le moment.",
                     f"Erreur : {type(e).__name__}: {e}", [], "idle", "concerned", [])
+    out["display_md"] = strip_meta(out.get("display_md", ""))
     out = guard_claims(out, before)
     history.append({"role": "user", "content": question or "Relis mon code."})
     history.append({"role": "assistant", "content": out.get("speech", "")})
