@@ -47,8 +47,8 @@ const buttons = {
 let current=null,selected='original',requestId=0,mode='full',state='idle',elapsed=0,allowWalk=false;
 const height=1.7;
 const labels = {
-    original: 'Female mentor',
-    male: 'Male mentor'
+    original: 'Mentor féminin',
+    male: 'Mentor masculin'
 };
 const presets={idle:['Idle','Idle'],thinking:['Thinking','Thinking'],speaking:['Explaining','TalkingDemo']};
 export function view(which=mode){
@@ -86,6 +86,12 @@ function playBody(model,name){
  if(old)next.crossFadeFrom(old,.20,false);
  return next;
 }
+
+let gestureName=null,gestureUntil=0;
+export function playGesture(name,seconds=3){
+ gestureName=name;gestureUntil=performance.now()+seconds*1000;
+}
+
 export function avatarState(next,walk=false){
  if(next!==state&&current)current.pacer.stop();
  state=next;allowWalk=walk;
@@ -97,7 +103,7 @@ export function avatarState(next,walk=false){
   for(const m of current.morphs)for(const i of m.face)m.mesh.morphTargetInfluences[i]=0;
   current.faceAction=play(current,'Face_'+face,null);
  }
- $('avatar-dot').className='ready';$('avatar-state').textContent={idle:'Mentor ready',thinking:'Thinking…',speaking:'Speaking…'}[next];
+ $('avatar-dot').className='ready';$('avatar-state').textContent={idle:'Mentor prêt',thinking:'Réflexion…',speaking:'Explication…'}[next];
 }
 
 function prepare(gltf){
@@ -129,13 +135,13 @@ export async function selectMentor(which){
  if(!files[which])return;
  const id=++requestId;
  if(current&&selected===which){$('loading').hidden=true;syncButtons();return;}
- const loading=$('loading');loading.hidden=false;loading.textContent='Loading '+labels[which]+'…';
+ const loading=$('loading');loading.hidden=false;loading.textContent='Chargement : '+labels[which]+'…';
  let model;
  try{
   model=cache.get(which);
   if(!model){
    const gltf=await loader.loadAsync(import.meta.env.BASE_URL+files[which],event=>{
-    if(id===requestId&&event.total)loading.textContent='Loading mentor '+Math.round(event.loaded/event.total*100)+'%';
+    if(id===requestId&&event.total)loading.textContent='Chargement du mentor '+Math.round(event.loaded/event.total*100)+'%';
    });
    model=prepare(gltf);cache.set(which,model);
   }
@@ -148,8 +154,8 @@ export async function selectMentor(which){
   if(id!==requestId)return;
   console.warn('Unable to load',files[which],error);
   loading.hidden=false;
-  loading.textContent=labels[which]+' unavailable. Put '+files[which]+' inside public and try again.';
-  if(!current){$('avatar-dot').className='error';$('avatar-state').textContent='Avatar unavailable';}
+  loading.textContent=labels[which]+' indisponible. Place '+files[which]+' dans public et réessaie.';
+  if(!current){$('avatar-dot').className='error';$('avatar-state').textContent='Avatar indisponible';}
   syncButtons();
  }
 }
@@ -159,11 +165,11 @@ selectMentor('original');
 function animate(){
  requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.1);elapsed+=dt;
  if(current){
-  const motion=current.pacer.update(dt,state==='speaking'&&allowWalk&&mode==='full'&&current.actions.has('Mentor_Walking'));
-  current.group.position.x=motion.x;current.group.rotation.y=motion.yaw;
+  const pointing=performance.now()<gestureUntil;
+  const motion=current.pacer.update(dt,!pointing&&state==='speaking'&&allowWalk&&mode==='full'&&current.actions.has('Mentor_Walking'));  current.group.position.x=motion.x;current.group.rotation.y=motion.yaw;
   current.walking=motion.walking;
-  if(state==='speaking')current.bodyAction=playBody(current,motion.walking?'Mentor_Walking':'Mentor_Explaining');
-  current.mixer.update(dt);
+  if(state==='speaking')current.bodyAction=playBody(current,pointing?gestureName:motion.walking?'Mentor_Walking':'Mentor_Explaining');
+    current.mixer.update(dt);
   for(const m of current.morphs)for(let i=0;i<m.baseline.length;i++)if(!m.face.has(i))m.mesh.morphTargetInfluences[i]=m.baseline[i];
  }
  room.userData.updateStudents?.(elapsed);

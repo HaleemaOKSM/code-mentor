@@ -1,41 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#16282b">
-  <title>AI Programming Mentor</title>
+  <title>Mentor de programmation IA</title>
 </head>
 <body>
 <main id="app">
-  <div id="viewport" aria-label="Interactive 3D programming classroom"></div>
-<nav class="mentor-picker" aria-label="Choose mentor">
-    <button id="mentor-original" type="button"
-            aria-pressed="true">
-        Female
-    </button>
-
-    <button id="mentor-male" type="button"
-            aria-pressed="false">
-        Male
-    </button>
-</nav>
-  <div id="loading" role="status">Loading classroom…</div>
-  <nav class="camera-picker" aria-label="Camera controls">
-    <button id="face" type="button" aria-pressed="false" title="Focus on the mentor">Close-up</button>
-    <button id="reset-camera" type="button" title="Return to the default classroom view">Reset camera</button>
+  <div id="viewport" aria-label="Salle de classe de programmation interactive en 3D"></div>
+  <nav class="mentor-picker" aria-label="Choisir le mentor">
+    <button id="mentor-original" type="button" aria-pressed="true">Femme</button>
+    <button id="mentor-male" type="button" aria-pressed="false">Homme</button>
   </nav>
-  <!-- Internal avatar status and full-view control. -->
+  <div id="loading" role="status">Chargement de la classe…</div>
+  <nav class="camera-picker" aria-label="Commandes de la caméra">
+    <button id="face" type="button" aria-pressed="false" title="Zoomer sur le mentor">Gros plan</button>
+    <button id="reset-camera" type="button" title="Revenir à la vue par défaut de la classe">Réinitialiser la vue</button>
+  </nav>
+  <!-- État interne de l'avatar et commande de vue complète. -->
   <div hidden>
     <span id="avatar-dot"></span><span id="avatar-state"></span>
-    <button id="full" type="button">Full view</button>
+    <button id="full" type="button">Vue complète</button>
   </div>
-  <section class="chat" aria-label="Chat with your programming mentor">
+  <section class="chat" aria-label="Discussion avec ton mentor de programmation">
     <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
     <div id="notice" class="notice" role="status" hidden></div>
     <form id="composer">
-      <textarea id="question" rows="2" placeholder="Ask your mentor anything…" aria-label="Your programming question" required></textarea>
-      <button id="send" type="submit" title="Send message" aria-label="Send message">↑</button>
+      <textarea id="question" rows="2" placeholder="Pose ta question au mentor…" aria-label="Ta question de programmation" required></textarea>
+      <button id="send" type="submit" title="Envoyer le message" aria-label="Envoyer le message">↑</button>
     </form>
   </section>
 </main>

@@ -1,210 +1,267 @@
 import './style.css';
-import {models, answer, speechChunks} from './api.js';
+import {createMentorClient, isVerifiedPass} from './backend.js';
 
 const $ = id => document.getElementById(id);
 const log = $('messages');
 const synth = window.speechSynthesis;
-let setAvatar = () => {}, desiredAvatar = 'idle', desiredWalk = false;
-let history = [], pending = null, selectedModel = '', connecting = false;
-let speechId = 0, activeUtterance = null, primeUtterance = null;
+const LANG = 'fr';
+let setAvatar = () => {}, gesture = () => {}, desiredAvatar = 'idle', desiredWalk = false;
+let thinking = null, sentCode = '', speechId = 0, queued = 0, online = false, chatting = false;
+const busy = () => chatting || client.busy;
 
-function animateAs(state,walk=false) {
-  desiredAvatar = state;desiredWalk=walk;
-  setAvatar(state,walk);
+function animateAs(state, walk = false) {
+  desiredAvatar = state; desiredWalk = walk;
+  setAvatar(state, walk);
 }
 import('./avatar.js').then(m => {
   setAvatar = m.avatarState;
-  setAvatar(desiredAvatar,desiredWalk);
+  gesture = m.playGesture || gesture;
+  setAvatar(desiredAvatar, desiredWalk);
 }).catch(error => {
   console.error(error);
-  $('loading').textContent = '3D rendering unavailable. You can still use the chat.';
+  $('loading').textContent = 'Affichage 3D indisponible. Le chat reste utilisable.';
 });
 
-function notice(text = '') {
-  $('notice').textContent = text;
-  $('notice').hidden = !text;
-}
+document.documentElement.lang = 'fr';
+$('question').placeholder = 'Pose ta question au mentor…';
+const codeBox = document.createElement('textarea');
+codeBox.id = 'code';
+codeBox.placeholder = 'Colle ton code Python ici (facultatif)';
+codeBox.spellcheck = false;
+codeBox.style.cssText = 'flex:0 0 100%;grid-column:1/-1;width:100%;height:120px;box-sizing:border-box;padding:10px;border:1px solid #c5cbe0;border-radius:10px;background:#1e2430;color:#f1f3f8;font:13px/1.5 monospace';
+$('composer').style.flexWrap = 'wrap';
+$('composer').prepend(codeBox);
+$('notice').hidden = true;
+
 function scroll() { log.scrollTop = log.scrollHeight; }
+// Everything is inserted as plain text, never as HTML.
+function add(parent, tag, text = '') {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function bubble(role) {
+  const article = add(log, 'article');
+  article.className = 'message ' + role;
+  add(article, 'div', role === 'user' ? 'Toi' : 'Mentor').className = 'message-label';
+  const box = add(article, 'div');
+  box.className = 'bubble';
+  return box;
+}
+function block(parent) {
+  const pre = add(parent, 'pre');
+  pre.style.overflow = 'auto';
+  pre.style.maxHeight = '220px';
+  return pre;
+}
 function sync() {
-  $('send').disabled = !!pending || connecting || !$('question').value.trim();
+  $('send').disabled = busy() || !$('question').value.trim();
+}
+function endThinking() {
+  thinking?.parentElement.remove();
+  thinking = null;
 }
 
-// Use the same preferred local model as before, or the first installed model.
-async function connect() {
-  connecting = true;
-  sync();
-  try {
-    const installed = await models();
-    selectedModel = installed.includes('llama3.2:1b') ? 'llama3.2:1b' : installed[0] || '';
-    if (!selectedModel) throw new Error('No local model is installed.');
-    notice();
-    return true;
-  } catch (error) {
-    selectedModel = '';
-    notice('Ollama unavailable. Start Ollama and run ollama pull llama3.2:1b, then send again.');
-    console.error(error);
-    return false;
-  } finally {
-    connecting = false;
-    sync();
-  }
-}
-
-function fillBubble(bubble, text) {
-  // Display model output as text, never as executable HTML.
-  const parts = text.split(/```/);
-  for (let i = 0; i < parts.length; i++) {
-    if (i % 2 === 0) {
-      const span = document.createElement('span');
-      span.textContent = parts[i];
-      bubble.append(span);
-    } else {
-      let content = parts[i], language = 'code';
-      const newline = content.indexOf('\n');
-      if (newline >= 0 && /^[\w#+.-]*$/.test(content.slice(0, newline).trim())) {
-        language = content.slice(0, newline).trim() || 'code';
-        content = content.slice(newline + 1);
+function renderMarkdown(parent, markdown) {
+  let line = null, list = null;
+  const tokens = (markdown || '').split(/(```[\s\S]*?```|`[^`]+`)/g);
+  tokens.forEach((token, i) => {
+    if (i % 2) { // code
+      const fenced = token.startsWith('```');
+      if (fenced || token.includes('\n')) {
+        const code = fenced ? token.slice(3, -3).replace(/^[\w+-]*\n/, '') : token.slice(1, -1);
+        block(parent).textContent = code.trim();
+        line = list = null;
+      } else {
+        line = line || add(parent, 'div');
+        add(line, 'code', token.slice(1, -1));
       }
-      const tag = document.createElement('span');
-      tag.className = 'code-lang';
-      tag.textContent = language;
-      const pre = document.createElement('pre');
-      const code = document.createElement('code');
-      code.textContent = content.trimEnd();
-      pre.append(code);
-      bubble.append(tag, pre);
+      return;
     }
-  }
-}
-function message(role, text, thinking = false) {
-  const el = document.createElement('article');
-  el.className = 'message ' + role + (thinking ? ' thinking' : '');
-  const label = document.createElement('div');
-  label.className = 'message-label';
-  label.textContent = role === 'user' ? 'You' : 'Mentor';
-  const bubble = document.createElement('div');
-  bubble.className = 'bubble';
-  fillBubble(bubble, text);
-  el.append(label, bubble);
-  log.append(el);
-  scroll();
-  return el;
+    token.split('\n').forEach((text, j) => {
+      if (j > 0) line = null;
+      if (!text.trim()) return;
+      if (!line) {
+        const title = text.match(/^\s*#{1,6}\s+(.*)/);
+        const item = text.match(/^\s*(?:[-*]|(\d+)\.)\s+(.*)/);
+        if (item) {
+          const tag = item[1] ? 'OL' : 'UL';
+          if (list?.tagName !== tag) list = add(parent, tag.toLowerCase());
+          line = add(list, 'li');
+          if (item[1]) line.value = Number(item[1]);
+          text = item[2];
+        } else {
+          list = null;
+          line = add(parent, title ? 'h4' : 'div');
+          if (title) text = title[1];
+        }
+      }
+      text.split(/\*\*(.+?)\*\*/g).forEach((part, k) => {
+        if (part) add(line, k % 2 ? 'strong' : 'span', part);
+      });
+    });
+  });
 }
 
+// Voice
 function stopSpeech() {
   speechId++;
-  if (synth) synth.cancel();
-  activeUtterance = null;
-  primeUtterance = null;
-  animateAs(pending ? 'thinking' : 'idle');
+  queued = 0;
+  synth?.cancel();
 }
-
-// Prime speech on the actual Send gesture, BEFORE waiting for Ollama.
-// This helps browsers that restrict speech until user interaction.
-// The silent utterance is never used to animate the avatar.
-function primeSpeech() {
-  if (!synth || !window.SpeechSynthesisUtterance) return;
-  try {
-    synth.resume();
-    const utterance = new SpeechSynthesisUtterance('Ready');
-    utterance.volume = 0;
-    utterance.rate = 2;
-    primeUtterance = utterance;
-    const clear = () => { if (primeUtterance === utterance) primeUtterance = null; };
-    utterance.onend = clear;
-    utterance.onerror = clear;
-    synth.speak(utterance);
-  } catch (error) { console.warn('Voice preparation:', error); }
-}
-function langFor(text) {
-  if (/[\u0600-\u06ff]/.test(text)) return 'ar';
-  if (/\b(bonjour|vous|pourquoi|voici|exemple|dans|avec|est|sont|une|fonction)\b/i.test(text) &&
-      /\b(les|des|une|dans|avec|est|pour|vous)\b/i.test(text)) return 'fr';
-  return 'en';
-}
-function speak(text) {
-  if (!synth || !window.SpeechSynthesisUtterance) {
-    notice('Voice is not available in this browser. Try Chrome or Edge.');
-    animateAs('idle');
-    return;
-  }
-  const chunks = speechChunks(text);
-  if (!chunks.length) { animateAs('idle'); return; }
+function speak(markdown, move) {
+  const text = (markdown || '')
+    .replace(/```[\s\S]*?```/g, ' Le code est affiché à l’écran. ')
+    .replace(/`[^`]*\n[^`]*`/g, ' Le code est affiché à l’écran. ')
+    .replace(/[`*#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text || !synth) { if (!busy()) animateAs('idle'); return; }
   const id = speechId;
-  let index = 0;
-  const language = langFor(text);
-  const matching = synth.getVoices().filter(v => v.lang.toLowerCase().startsWith(language));
-  const canWalk = text.trim().split(/\s+/).length >= 28;
-  const female = /female|zira|samantha|aria|jenny|hazel|hortense|denise|amelie|salma|hoda/i;
-  const male = /\bmale\b|david|mark|james|guy|george|thomas|henri|paul|hicham|naayf|ryan/i;
-  function finish() {
-    if (id !== speechId) return;
-    activeUtterance = null;
-    animateAs(pending ? 'thinking' : 'idle');
-  }
-  function next() {
-    if (id !== speechId) return;
-    if (index >= chunks.length) { finish(); return; }
-    const utterance = new SpeechSynthesisUtterance(chunks[index++]);
-    activeUtterance = utterance;
-    const isMale=$('mentor-male')?.getAttribute('aria-pressed')==='true';
-    const voice = matching.find(v => isMale ? male.test(v.name)&&!female.test(v.name) : female.test(v.name)) || matching[0];
-    utterance.lang = voice?.lang || {en:'en-US', fr:'fr-FR', ar:'ar-SA'}[language];
+  const female = /female|hortense|denise|amelie|julie|salma/i;
+  const male = /\bmale\b|paul|henri|claude|thomas/i;
+  const isMale = $('mentor-male')?.getAttribute('aria-pressed') === 'true';
+  const matching = synth.getVoices().filter(v => v.lang.toLowerCase().startsWith(LANG));
+  const voice = matching.find(v => isMale
+    ? male.test(v.name) && !female.test(v.name)
+    : female.test(v.name)) || matching[0];
+  const walk = text.split(' ').length >= 10;
+  // Short pieces: some browsers cut off long utterances.
+  const chunks = text.match(/.{1,180}(?:[.!?](?=\s|$)|\s|$)/g) || [text];
+  chunks.forEach((chunk, i) => {
+    const utterance = new SpeechSynthesisUtterance(chunk.trim());
+    utterance.lang = voice?.lang || 'fr-FR';
     if (voice) utterance.voice = voice;
     utterance.rate = .94;
-    utterance.onstart = () => { if (id === speechId) animateAs('speaking',canWalk); };
-    utterance.onend = next;
-    utterance.onerror = e => {
+    queued++;
+    utterance.onstart = () => {
       if (id !== speechId) return;
-      finish();
-      if (!['canceled', 'interrupted'].includes(e.error)) notice('Voice failed to play: ' + e.error + '. Check your browser audio and installed voices.');
+      animateAs('speaking', walk);
+      if (i === 0 && move === 'point') gesture('Mentor_Pointing');
     };
-    try { synth.resume(); synth.speak(utterance); }
-    catch (error) { finish(); notice('Voice could not start: ' + error.message); }
+    utterance.onend = utterance.onerror = () => {
+      if (id !== speechId) return;
+      if (--queued === 0) animateAs(busy() ? 'thinking' : 'idle');
+    };
+    synth.speak(utterance);
+  });
+}
+// Backend events
+function onEvent(e) {
+  if (e.type === 'status') {
+    if (e.state === 'thinking') {
+      if (!queued) animateAs('thinking');
+    } else if (e.state === 'idle') {
+      endThinking();
+      if (!queued) animateAs('idle');
+      sync();
+    }
+    return;
   }
-  // The answer automatically enters the speech queue. No Listen button.
-  next();
+  if (e.type === 'tool_result' && (e.tool !== 'classify_defect' || !e.data?.label || e.data.label === 'unavailable')) return;
+  endThinking();
+  const box = bubble('assistant');
+  if (e.type === 'tool_result') {
+    add(box, 'small', `Défaut prédit : ${e.data.label} (confiance ${e.data.confidence})`);
+  } else if (e.type === 'message') {
+      renderMarkdown(box, e.display_md);
+    if (e.highlight_lines?.length && sentCode) {
+      const pre = block(box);
+      sentCode.split('\n').forEach((line, i) => {
+        const row = add(pre, 'div', `${i + 1}  ${line}`);
+        if (e.highlight_lines.includes(i + 1)) row.style.background = 'rgba(255,200,0,.35)';
+      });
+    }
+    if (e.sources?.length) add(box, 'small', 'Sources : ' + e.sources.map(s => s.id || s).join(', '));
+    speak(e.display_md || e.speech, e.gesture);
+  } else if (e.type === 'test_report') {
+    const details = add(box, 'details');
+    add(details, 'summary', !e.executed ? 'Tests non exécutés'
+      : `${isVerifiedPass(e) ? 'Tests réussis' : 'Résultat des tests'} : ${e.passed} réussis, ${e.failed} échoués`);
+    block(details).textContent = e.log || '';
+    if (e.sha256) add(details, 'small', 'sha256 ' + e.sha256).style.wordBreak = 'break-all';
+  } else if (e.type === 'fix') {
+    if (e.skipped) add(box, 'div', 'Pas de correction : ' + e.reason);
+    else {
+      add(box, 'div', 'Correction proposée (voir le résultat des tests) :');
+      const pre = block(box);
+      for (const line of (e.diff || '').split('\n')) {
+        const row = add(pre, 'div', line);
+        if (line.startsWith('+')) row.style.color = 'green';
+        if (line.startsWith('-')) row.style.color = 'crimson';
+      }
+    }
+  }
+  scroll();
 }
 
-async function send() {
-  const text = $('question').value.trim();
-  if (!text || pending || connecting) return;
-  stopSpeech();
-  primeSpeech(); // stays inside the user's Send/Enter handler
-  notice();
-  if (!selectedModel && !(await connect())) return;
+const client = createMentorClient({
+  onEvent,
+  onConnection(state) {
+    online = state === 'open';
+    if (!online) {
+      console.warn('Backend connection:', state);
+      if (!chatting) { endThinking(); if (!queued) animateAs('idle'); }
+    }
+    queueMicrotask(sync);
+  }
+});
 
-  const entry = {role: 'user', content: text};
-  message('user', text);
-  $('question').value = '';
-  const thinking = message('assistant', 'Thinking…', true);
-  const controller = new AbortController();
-  pending = controller;
-  animateAs('thinking');
+// Question without code
+async function chat(question) {
+  chatting = true;
   sync();
   try {
-    const result = await answer(selectedModel, [...history.slice(-20), entry], controller.signal);
-    if (pending !== controller) return;
-    history.push(entry, {role:'assistant', content: result});
-    thinking.remove();
-    message('assistant', result);
-    pending = null;
-    animateAs('idle');
-    speak(result); // Automatic speech as soon as the response arrives.
-  } catch (error) {
-    if (pending !== controller) return;
-    pending = null;
-    selectedModel = '';
-    stopSpeech();
-    if (error.name !== 'AbortError') {
-      notice('Could not get an answer: ' + error.message + '. Send again to reconnect.');
-      if (!$('question').value.trim()) $('question').value = text;
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({question, code: '', lang: LANG})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(JSON.stringify(data));
+    console.log('Chat reply:', data);
+    const events = Array.isArray(data) ? data : data.events || [data];
+    chatting = false;
+    let shown = false;
+    for (const item of events) {
+      const text = item.display_md || item.answer || item.speech;
+      if (!text) continue;
+      shown = true;
+      onEvent({...item, type: 'message', display_md: text, speech: item.speech || text});
     }
+    if (!shown) throw new Error('Unknown reply format');
+  } catch (error) {
+    console.error('Chat error:', error);
+    endThinking();
+    add(bubble('assistant'), 'span', 'Je n’ai pas pu répondre. Réessaie.');
+    animateAs('idle');
   } finally {
-    thinking.remove();
+    chatting = false;
+    endThinking();
     sync();
     scroll();
   }
+}
+
+function send() {
+  const question = $('question').value.trim();
+  if (!question || busy()) return;
+  const code = codeBox.value.trim() ? codeBox.value : '';
+  stopSpeech();
+  sentCode = code;
+  if (code && (!online || !client.submit(code, question, LANG))) return;
+  const mine = bubble('user');
+  if (code) block(mine).textContent = code;
+  add(mine, 'span', question);
+  thinking = bubble('assistant');
+  thinking.textContent = 'Réflexion…';
+  $('question').value = '';
+  codeBox.value = '';
+  animateAs('thinking');
+  if (!code) chat(question);
+  sync();
+  scroll();
 }
 
 $('composer').addEventListener('submit', e => { e.preventDefault(); send(); });
@@ -215,10 +272,6 @@ $('question').addEventListener('keydown', e => {
     send();
   }
 });
-window.addEventListener('pagehide', () => {
-  if (pending) { pending.abort(); pending = null; }
-  stopSpeech();
-});
-if (synth) synth.getVoices();
+window.addEventListener('pagehide', stopSpeech);
+synth?.getVoices();
 sync();
-connect();

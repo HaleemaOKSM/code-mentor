@@ -1,3 +1,8 @@
+# Python virtual environment
+backend/.venv/
+
+# Node.js dependencies
+avatar/node_modules/
 
 # Python virtual environment
 .venv/

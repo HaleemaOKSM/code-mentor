@@ -1,39 +1,110 @@
-# Code Mentor — interactive AI programming mentor
+# AI Programming Mentor Avatar
 
-A full-screen original 3D classroom with the repaired custom Blender avatar, a floating chat panel, local Ollama responses, browser speech synthesis, and simultaneous facial and body animation. No paid API keys are required.
+A 3D mentor that examines Python code, points out the faulty line, runs tests in a sandbox and proposes a fix.
 
-## Windows setup
-1. Install Node.js (20.19+ or 22 LTS recommended) and Ollama, if not already installed.
-2. Start Ollama from the Windows Start menu. In PowerShell, download a model once:
-   ```powershell
-   ollama pull llama3.2:1b
-   ollama list
-   ```
-   If Ollama is not running, open another PowerShell and run `ollama serve`. Keep that window running. If it says the port is already in use, Ollama may already be running.
-3. Extract the ZIP. Open PowerShell inside the extracted mentor-chat folder (the folder containing package.json).
-   ```powershell
-   npm install
-   npm run dev
-   ```
-4. Open the local URL printed by Vite (normally http://localhost:5173). Use Chrome or Edge with enabled audio.
-5. Confirm the panel says Ollama connected, select your installed model, and ask a programming question. The avatar thinks while the model generates text, then explains aloud as the text appears.
-6. If disconnected, check Ollama and click the reconnect button (↻) next to the model selector.
+## Architecture
 
-Voice uses speech synthesis available in your browser/OS. Female voices are preferred when available. Use Listen under any response to replay it, or Voice off for text only. The speaking animation is an approximate mouth motion, not phoneme-accurate lip sync. Code blocks remain visible while speech reads the explanation. Speech language detection is approximate (English, French, Arabic). Browser voices vary and may require internet depending on the selected voice.
+```
+Browser (avatar/)  <-- WebSocket /ws -->  FastAPI (backend/)
+                                            |-- defect model (model/)
+                                            |-- RAG index (rag/)
+                                            |-- LLM (Ollama)
+                                            |-- test sandbox (Docker)
+```
 
-The chat has in-memory context for the last 20 messages; refreshing or starting a new chat resets it. It is a local conversational mentor, not yet a multi-tool agent or code execution sandbox. Never expose the local Ollama server directly to the internet.
+## Integration files
 
-## Files
-- public/mentor.glb: repaired custom avatar, 8 body + 7 face clips.
-- src/classroom.js: original procedural 3D environment.
-- src/avatar.js: rendering, camera, and animation states.
-- src/api.js: local Ollama API client and speech preparation.
-- src/main.js: conversation, voice, and UI orchestration.
-- src/style.css: responsive floating chat.
-- vite.config.js: same-origin local API proxy to Ollama port 11434.
+| File | Role |
+|---|---|
+| `avatar/src/backend.js` | WebSocket client, automatic reconnection, proof check |
+| `avatar/src/main.js` | Code box, chat, voice, test reports, fix diff |
+| `avatar/src/avatar.js` | 3D mentor; `playGesture()` handles pointing |
+| `avatar/vite.config.js` | Forwards `/ws` and `/api` to port 8000 |
 
-## Checks
-Run `npm test` and `npm run build`. Tests inspect the GLB, animation tracks, classroom geometry and mock chat API. Actual browser voice and real Ollama output need to be checked on your machine. The project should be served through Vite (dev or preview) for its API proxy.
+The frontend no longer calls Ollama directly, so `src/api.js` and `tests/chat.mjs` are obsolete.
+
+## Messages
+
+Request:
+
+```json
+{"type": "submit", "code": "...", "question": "...", "lang": "en"}
+```
+
+Events: `status`, `tool_result`, `test_report`, `message`, `fix`. A final `status` with `state: "idle"` ends the request.
+
+- `message.speech` is read aloud; `message.display_md` is only displayed.
+- "Tests passed" requires `executed: true`, a `sha256`, at least one pass and no failure.
+
+## Requirements
+
+Node.js 20.19+ or 22, Python 3.11+, Docker Desktop, Ollama.
+
+## Install (first time)
+
+PowerShell, from the project root:
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip install scikit-learn==1.9.1
+docker build -t mentor-sandbox sandbox
+ollama pull llama3.2:3b
+ollama pull qwen2.5-coder:7b
+cd ..
+python -m rag.ingest
+```
+
+## Run
+
+Start Docker Desktop and Ollama.
+
+Terminal 1:
+
+```powershell
+cd backend
+.venv\Scripts\Activate.ps1
+$env:RAG_LLM_MODEL="llama3.2:3b"
+$env:TESTS_LLM_MODEL="qwen2.5-coder:7b"
+$env:MOCK_MODEL="0"
+$env:MOCK_RAG="0"
+$env:MOCK_LLM="0"
+uvicorn app:app --port 8000
+```
+
+Terminal 2:
+
+```powershell
+cd avatar
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:5173 in Chrome or Edge.
+
+## Test
+
+1. http://127.0.0.1:8000/api/health shows `docker: true` and all modules in real mode (`réel`).
+2. Paste the code below in the code box and ask "Why is the result wrong?"
+
+```python
+def add_up(n):
+    """Sum of the integers from 0 to n inclusive. Example: add_up(3) returns 6."""
+    return sum(range(n))
+```
+
+Expected: line 3 highlighted, a failing test report, a fix using `range(n + 1)`, then a passing report.
+
+## Troubleshooting
+
+| Problem | Action |
+|---|---|
+| Send button stays disabled | Type a question, check that uvicorn is running, refresh |
+| No defect prediction | Check the scikit-learn version and the backend terminal |
+| Slow answers | Expected on CPU; wait several minutes |
+
 
 female:
 ![alt text](image.png)
